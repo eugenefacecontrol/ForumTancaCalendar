@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {warsawInstant,instants,type CalendarEvent} from '../src/event.ts';
+import {ics,fold} from '../src/ics.ts';
+import {googleUrl} from '../src/google.ts';
+import {nextDate} from '../src/ui.ts';
+const event:CalendarEvent={title:'Zażółć gęślą jaźń, Bachata; \\ test',date:'2026-12-01',start:'18:15',end:'20:20',address:'Kraków',source:'https://forumtanca.pl/grafik'};
+test('Warsaw winter and summer independent of machine timezone',()=>{assert.equal(warsawInstant('2026-01-15','18:15').toISOString(),'2026-01-15T17:15:00.000Z');assert.equal(warsawInstant('2026-07-15','18:15').toISOString(),'2026-07-15T16:15:00.000Z');});
+test('DST transition boundary, gap and ambiguous fold',()=>{assert.equal(warsawInstant('2026-03-29','01:30').getUTCHours(),0);assert.equal(warsawInstant('2026-03-29','03:30').getUTCHours(),1);assert.throws(()=>warsawInstant('2026-03-29','02:30'));assert.throws(()=>warsawInstant('2026-10-25','02:30'));assert.equal(warsawInstant('2026-10-25','03:30').getUTCHours(),2);assert.throws(()=>warsawInstant('2026-02-30','12:00'));});
+test('ICS escaping, CRLF, Polish text, UTC dates and stable UID',()=>{const text=ics(event);assert.ok(text.includes('Zażółć gęślą jaźń\\, Bachata\\; \\\\ test'));assert.ok(text.includes('DTSTART:20261201T171500Z'));assert.ok(text.endsWith('END:VCALENDAR\r\n'));assert.equal(text.replace(/\r\n/g,'').includes('\n'),false);assert.equal(text.match(/UID:.*/)?.[0],ics(event).match(/UID:.*/)?.[0]);assert.ok(!text.includes('undefined'));});
+test('folding respects UTF-8 75 octets and round-trips',()=>{const s='SUMMARY:'+ 'Łódź💃'.repeat(50);const out=fold(s);assert.ok(out.split('\r\n').every(l=>new TextEncoder().encode(l).length<=75));assert.equal(out.replace(/\r\n /g,''),s);});
+test('all available metadata and google URL',()=>{const full={...event,instructor:'Łukasz & Żaneta',room:'2',level:'bronze',notes:'Technika\nDruga linia'};const text=ics(full);assert.ok(text.includes('Instruktor: Łukasz & Żaneta'));assert.ok(text.includes('Sala: 2'));assert.ok(text.includes('Poziom: bronze'));const u=new URL(googleUrl(full));assert.equal(u.searchParams.get('text'),event.title);assert.equal(u.searchParams.get('dates'),'20261201T171500Z/20261201T192000Z');assert.equal(u.searchParams.get('ctz'),'Europe/Warsaw');assert.ok(u.searchParams.get('details')?.includes('Żaneta'));});
+test('overnight ends on next date and next weekday calculation',()=>{const [start,end]=instants({...event,start:'23:30',end:'01:00'});assert.equal((+end-+start)/60000,90);assert.equal(nextDate(0,'2026-12-01'),'2026-12-07');assert.equal(nextDate(1,'2026-12-01'),'2026-12-01');});

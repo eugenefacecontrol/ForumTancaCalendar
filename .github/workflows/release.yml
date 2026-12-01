@@ -1,0 +1,27 @@
+name: Release userscript
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Check release version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: node -e 'if(process.env.TAG !== "v"+require("./package.json").version) process.exit(1)'
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run check
+      - name: Attach userscript
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$RELEASE_TAG" dist/forumtanca.user.js --clobber

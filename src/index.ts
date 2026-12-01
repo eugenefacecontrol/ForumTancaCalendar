@@ -1,0 +1,5 @@
+import {start} from './ui.ts';
+import type {Enrichment} from './parser.ts';
+// Public JSON used by the school's own chatbot. Optional enrichment; DOM remains authoritative.
+async function main(){let data:Enrichment[]=[];try{const response=await fetch('https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/rag-data/rag.json',{signal:AbortSignal.timeout(6000)});if(response.ok){const json:unknown=await response.json();if(json&&typeof json==='object'&&'classes' in json&&Array.isArray(json.classes))data=json.classes.filter((c):c is Enrichment=>!!c&&typeof c.name==='string'&&typeof c.start_time==='string'&&typeof c.day_of_week==='string');}}catch{/* Enrichment is optional and may be blocked by CORS or connectivity. */}start(data);}
+void main();

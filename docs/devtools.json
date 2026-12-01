@@ -1,0 +1,82 @@
+{
+  "protocol": "Chrome DevTools Protocol via Playwright",
+  "root": "#document",
+  "requests": [
+    {
+      "type": "Fetch",
+      "url": "https://forumtanca.pl/cdn-cgi/trace"
+    },
+    {
+      "type": "Fetch",
+      "url": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/rag-data/rag.json"
+    },
+    {
+      "type": "Fetch",
+      "url": "https://dsbxazhqsgufxrmzgwks.supabase.co/rest/v1/special_schedules"
+    },
+    {
+      "type": "Fetch",
+      "url": "https://dsbxazhqsgufxrmzgwks.supabase.co/rest/v1/class_sessions"
+    },
+    {
+      "type": "Fetch",
+      "url": "https://dsbxazhqsgufxrmzgwks.supabase.co/rest/v1/events"
+    },
+    {
+      "type": "Fetch",
+      "url": "https://dsbxazhqsgufxrmzgwks.supabase.co/rest/v1/school_closures"
+    },
+    {
+      "type": "Fetch",
+      "url": "https://dsbxazhqsgufxrmzgwks.supabase.co/rest/v1/instructors"
+    },
+    {
+      "type": "Fetch",
+      "url": "https://forumtanca.pl/__l5e/trackevents"
+    },
+    {
+      "type": "Fetch",
+      "url": "https://dsbxazhqsgufxrmzgwks.supabase.co/rest/v1/special_schedule_dates"
+    },
+    {
+      "type": "Fetch",
+      "url": "https://dsbxazhqsgufxrmzgwks.supabase.co/rest/v1/class_instructors"
+    },
+    {
+      "type": "Fetch",
+      "url": "https://dsbxazhqsgufxrmzgwks.supabase.co/rest/v1/instructor_styles"
+    },
+    {
+      "type": "Fetch",
+      "url": "https://dsbxazhqsgufxrmzgwks.supabase.co/rest/v1/instructors"
+    },
+    {
+      "type": "Fetch",
+      "url": "https://dsbxazhqsgufxrmzgwks.supabase.co/rest/v1/class_tags"
+    },
+    {
+      "type": "Fetch",
+      "url": "https://forumtanca.pl/__l5e/trackevents"
+    }
+  ],
+  "before": [
+    "FORUMTAŃCA"
+  ],
+  "after": [
+    "Bachata Pre-Masters",
+    "Bachata Masters",
+    "PRAKTIS",
+    "Salsa",
+    "Salsa",
+    "Reggaeton Feel The Flow",
+    "Reggaeton Feel The Flow",
+    "Bachata",
+    "Bachata Ladies Styling",
+    "Bachata",
+    "Bachata",
+    "Bachata",
+    "Salsa",
+    "FORUMTAŃCA"
+  ],
+  "weekControls": 0
+}

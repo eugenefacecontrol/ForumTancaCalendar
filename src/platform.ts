@@ -1,0 +1,3 @@
+export function calendarFile(content:string):File{return new File([content],'forumtanca.ics',{type:'text/calendar;charset=utf-8'});}
+export function download(file:File):void {const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=file.name;a.textContent='Pobierz ICS';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),120000);}
+export async function apple(file:File):Promise<'shared'|'downloaded'> {if(navigator.canShare?.({files:[file]})&&navigator.share){await navigator.share({files:[file]});return 'shared';}download(file);return 'downloaded';}

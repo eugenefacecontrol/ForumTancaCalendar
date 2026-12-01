@@ -1,0 +1,52 @@
+[
+  {
+    "url": "https://dsbxazhqsgufxrmzgwks.supabase.co/rest/v1/special_schedules",
+    "status": 200,
+    "count": 1
+  },
+  {
+    "url": "https://dsbxazhqsgufxrmzgwks.supabase.co/rest/v1/instructors",
+    "status": 200,
+    "count": 52
+  },
+  {
+    "url": "https://dsbxazhqsgufxrmzgwks.supabase.co/rest/v1/events",
+    "status": 200,
+    "count": 7
+  },
+  {
+    "url": "https://dsbxazhqsgufxrmzgwks.supabase.co/rest/v1/school_closures",
+    "status": 200,
+    "count": 2
+  },
+  {
+    "url": "https://dsbxazhqsgufxrmzgwks.supabase.co/rest/v1/class_sessions",
+    "status": 200,
+    "count": 58
+  },
+  {
+    "url": "https://dsbxazhqsgufxrmzgwks.supabase.co/rest/v1/special_schedule_dates",
+    "status": 200,
+    "count": 1
+  },
+  {
+    "url": "https://dsbxazhqsgufxrmzgwks.supabase.co/rest/v1/instructor_styles",
+    "status": 200,
+    "count": 59
+  },
+  {
+    "url": "https://dsbxazhqsgufxrmzgwks.supabase.co/rest/v1/class_instructors",
+    "status": 200,
+    "count": 123
+  },
+  {
+    "url": "https://dsbxazhqsgufxrmzgwks.supabase.co/rest/v1/instructors",
+    "status": 200,
+    "count": 52
+  },
+  {
+    "url": "https://dsbxazhqsgufxrmzgwks.supabase.co/rest/v1/class_tags",
+    "status": 200,
+    "count": 32
+  }
+]

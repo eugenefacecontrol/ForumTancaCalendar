@@ -1,0 +1,728 @@
+{
+  "classes": [
+    {
+      "name": "SOBOTNI BLOK ZAJĘĆ",
+      "start_time": "12:00",
+      "day_of_week": "saturday",
+      "room_number": 1,
+      "level": "open",
+      "instructors": [],
+      "start_date": null,
+      "is_cancelled": false
+    },
+    {
+      "name": "NIEDZIELNY BLOK ZAJĘĆ",
+      "start_time": "15:55",
+      "day_of_week": "sunday",
+      "room_number": 1,
+      "level": "open",
+      "instructors": [],
+      "start_date": null,
+      "is_cancelled": false
+    },
+    {
+      "name": "Bodymovement & Footworki",
+      "start_time": "15:55",
+      "day_of_week": "sunday",
+      "room_number": 3,
+      "level": "open",
+      "instructors": [
+        "Alessandra \"Alex\" Iovino",
+        "Mateusz Budzicz"
+      ],
+      "start_date": "2026-03-22",
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata",
+      "start_time": "17:00",
+      "day_of_week": "sunday",
+      "room_number": 3,
+      "level": "road-to-silver",
+      "instructors": [
+        "Alessandra \"Alex\" Iovino",
+        "Mateusz Budzicz"
+      ],
+      "start_date": null,
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata Ladies Styling",
+      "start_time": "17:10",
+      "day_of_week": "tuesday",
+      "room_number": 1,
+      "level": "road-to-silver",
+      "instructors": [
+        "Julka Pawlik"
+      ],
+      "start_date": "2026-09-22",
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata Ladies Styling",
+      "start_time": "17:10",
+      "day_of_week": "thursday",
+      "room_number": 1,
+      "level": "bronze",
+      "instructors": [
+        "Michalina \"Misia\" Kuklińska"
+      ],
+      "start_date": "2026-10-01",
+      "is_cancelled": false
+    },
+    {
+      "name": "Izolacje i Koordynacje",
+      "start_time": "18:15",
+      "day_of_week": "tuesday",
+      "room_number": 5,
+      "level": "open",
+      "instructors": [
+        "Julka Pawlik"
+      ],
+      "start_date": "2026-09-22",
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata",
+      "start_time": "18:15",
+      "day_of_week": "wednesday",
+      "room_number": 4,
+      "level": "bronze",
+      "instructors": [
+        "Julka Pawlik",
+        "Mateusz Warzecha"
+      ],
+      "start_date": "2026-04-22",
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata",
+      "start_time": "18:15",
+      "day_of_week": "monday",
+      "room_number": 4,
+      "level": "gold",
+      "instructors": [
+        "Michał \"Majki\" Jewuła",
+        "Michalina \"Misia\" Kuklińska"
+      ],
+      "start_date": "2026-07-13",
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata",
+      "start_time": "18:15",
+      "day_of_week": "wednesday",
+      "room_number": 5,
+      "level": "silver",
+      "instructors": [
+        "Michalina \"Misia\" Kuklińska",
+        "Michał \"Majki\" Jewuła"
+      ],
+      "start_date": null,
+      "is_cancelled": false
+    },
+    {
+      "name": "Reggaeton Feel The Flow",
+      "start_time": "18:15",
+      "day_of_week": "wednesday",
+      "room_number": 3,
+      "level": "open",
+      "instructors": [
+        "Ania Orlińska"
+      ],
+      "start_date": "2026-07-08",
+      "is_cancelled": false
+    },
+    {
+      "name": "Salsa",
+      "start_time": "18:15",
+      "day_of_week": "tuesday",
+      "room_number": 4,
+      "level": "bronze",
+      "instructors": [
+        "Danusia Pietrzak",
+        "Michał Furdyna"
+      ],
+      "start_date": "2026-06-23",
+      "is_cancelled": false
+    },
+    {
+      "name": "Salsa",
+      "start_time": "18:15",
+      "day_of_week": "wednesday",
+      "room_number": 2,
+      "level": "silver",
+      "instructors": [
+        "Aga \"Monter\" Kolasa",
+        "Damian \"Grzebyk\" Wójtowicz"
+      ],
+      "start_date": "2026-11-18",
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata Sensual",
+      "start_time": "18:15",
+      "day_of_week": "monday",
+      "room_number": 1,
+      "level": "silver",
+      "instructors": [
+        "Ela Stępień",
+        "Piotr Węgrzynek"
+      ],
+      "start_date": null,
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata",
+      "start_time": "18:15",
+      "day_of_week": "tuesday",
+      "room_number": 3,
+      "level": "bronze",
+      "instructors": [
+        "Otko Bat",
+        "Wiktoria \"Vika\" Lassak"
+      ],
+      "start_date": "2026-09-15",
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata",
+      "start_time": "18:15",
+      "day_of_week": "thursday",
+      "room_number": 4,
+      "level": "silver",
+      "instructors": [
+        "Julka Pawlik",
+        "Sebastian Legawiec"
+      ],
+      "start_date": null,
+      "is_cancelled": false
+    },
+    {
+      "name": "PIĄTKOWY BLOK ZAJĘĆ",
+      "start_time": "18:15",
+      "day_of_week": "friday",
+      "room_number": 3,
+      "level": "open",
+      "instructors": [],
+      "start_date": null,
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata",
+      "start_time": "18:15",
+      "day_of_week": "tuesday",
+      "room_number": 2,
+      "level": "bronze",
+      "instructors": [
+        "Kuba Tracz",
+        "Justyna Sarzyńska"
+      ],
+      "start_date": "2026-06-23",
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata Pre-Masters",
+      "start_time": "18:15",
+      "day_of_week": "wednesday",
+      "room_number": 1,
+      "level": "gold",
+      "instructors": [
+        "Catharine Zaidan",
+        "Kornel Cebulski"
+      ],
+      "start_date": null,
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata",
+      "start_time": "18:15",
+      "day_of_week": "friday",
+      "room_number": 2,
+      "level": "bronze",
+      "instructors": [
+        "Ewelina Anczewska",
+        "Krzysiek Zięba"
+      ],
+      "start_date": "2026-10-09",
+      "is_cancelled": false
+    },
+    {
+      "name": "Cuban Solo",
+      "start_time": "18:15",
+      "day_of_week": "thursday",
+      "room_number": 5,
+      "level": "open",
+      "instructors": [
+        "Maria \"Mery\" Latocha"
+      ],
+      "start_date": "2026-10-29",
+      "is_cancelled": false
+    },
+    {
+      "name": "High Heels",
+      "start_time": "18:15",
+      "day_of_week": "thursday",
+      "room_number": 3,
+      "level": "open",
+      "instructors": [
+        "Ola Byra"
+      ],
+      "start_date": "2026-11-26",
+      "is_cancelled": false
+    },
+    {
+      "name": "High Heels",
+      "start_time": "18:15",
+      "day_of_week": "monday",
+      "room_number": 5,
+      "level": "bronze",
+      "instructors": [
+        "Ilona \"Mucha\" Ułamek"
+      ],
+      "start_date": "2026-09-14",
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata Ladies Styling",
+      "start_time": "18:15",
+      "day_of_week": "thursday",
+      "room_number": 1,
+      "level": "road-to-gold",
+      "instructors": [
+        "Michalina \"Misia\" Kuklińska"
+      ],
+      "start_date": null,
+      "is_cancelled": false
+    },
+    {
+      "name": "Urban Kiz",
+      "start_time": "18:15",
+      "day_of_week": "monday",
+      "room_number": 3,
+      "level": "bronze",
+      "instructors": [
+        "Kamila \"Kama\" Malawska",
+        "Paweł Kózka"
+      ],
+      "start_date": "2026-10-05",
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata",
+      "start_time": "18:15",
+      "day_of_week": "thursday",
+      "room_number": 2,
+      "level": "bronze",
+      "instructors": [
+        "Justyna Sarzyńska",
+        "Kuba Tracz"
+      ],
+      "start_date": "2026-07-30",
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata",
+      "start_time": "18:15",
+      "day_of_week": "tuesday",
+      "room_number": 1,
+      "level": "silver",
+      "instructors": [
+        "Catharine Zaidan",
+        "Kornel Cebulski"
+      ],
+      "start_date": "2026-04-07",
+      "is_cancelled": false
+    },
+    {
+      "name": "Praktis",
+      "start_time": "19:10",
+      "day_of_week": "sunday",
+      "room_number": 3,
+      "level": "open",
+      "instructors": [
+        "Alessandra \"Alex\" Iovino",
+        "Mateusz Budzicz"
+      ],
+      "start_date": null,
+      "is_cancelled": false
+    },
+    {
+      "name": "Bodymovement",
+      "start_time": "19:20",
+      "day_of_week": "thursday",
+      "room_number": 1,
+      "level": "silver",
+      "instructors": [
+        "Dominik Sambor"
+      ],
+      "start_date": null,
+      "is_cancelled": false
+    },
+    {
+      "name": "Urban Kiz",
+      "start_time": "19:20",
+      "day_of_week": "friday",
+      "room_number": 1,
+      "level": "silver",
+      "instructors": [
+        "Martyna Sasak",
+        "Mateusz Sasak"
+      ],
+      "start_date": null,
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachazouk",
+      "start_time": "19:20",
+      "day_of_week": "tuesday",
+      "room_number": 5,
+      "level": "silver",
+      "instructors": [
+        "Patryk Jas",
+        "Natalia Gwoźdź"
+      ],
+      "start_date": "2026-04-07",
+      "is_cancelled": false
+    },
+    {
+      "name": "Reggaeton Feel The Flow",
+      "start_time": "19:20",
+      "day_of_week": "wednesday",
+      "room_number": 3,
+      "level": "open",
+      "instructors": [
+        "Ania Orlińska"
+      ],
+      "start_date": "2026-07-08",
+      "is_cancelled": false
+    },
+    {
+      "name": "Cuban Solo",
+      "start_time": "19:20",
+      "day_of_week": "thursday",
+      "room_number": 5,
+      "level": "open",
+      "instructors": [
+        "Maria \"Mery\" Latocha"
+      ],
+      "start_date": "2026-10-29",
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata Masters",
+      "start_time": "20:25",
+      "day_of_week": "wednesday",
+      "room_number": 1,
+      "level": "diamond",
+      "instructors": [
+        "Catharine Zaidan",
+        "Kornel Cebulski"
+      ],
+      "start_date": null,
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata Fusion",
+      "start_time": "20:25",
+      "day_of_week": "thursday",
+      "room_number": 1,
+      "level": "road-to-gold",
+      "instructors": [
+        "Dominik Sambor"
+      ],
+      "start_date": null,
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata",
+      "start_time": "20:25",
+      "day_of_week": "wednesday",
+      "room_number": 3,
+      "level": "open",
+      "instructors": [
+        "Monika Cichy"
+      ],
+      "start_date": "2026-10-07",
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata",
+      "start_time": "20:25",
+      "day_of_week": "thursday",
+      "room_number": 3,
+      "level": "road-to-silver",
+      "instructors": [
+        "Julka Pawlik",
+        "Sebastian Legawiec"
+      ],
+      "start_date": null,
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata",
+      "start_time": "20:25",
+      "day_of_week": "monday",
+      "room_number": 5,
+      "level": "bronze",
+      "instructors": [
+        "Michalina \"Misia\" Kuklińska",
+        "Michał \"Majki\" Jewuła"
+      ],
+      "start_date": "2026-06-01",
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata Moderna x Musicality",
+      "start_time": "20:25",
+      "day_of_week": "thursday",
+      "room_number": 5,
+      "level": "silver",
+      "instructors": [
+        "Ewelina Anczewska",
+        "Krzysiek Zięba"
+      ],
+      "start_date": "2026-10-01",
+      "is_cancelled": false
+    },
+    {
+      "name": "Salsa",
+      "start_time": "20:25",
+      "day_of_week": "wednesday",
+      "room_number": 2,
+      "level": "bronze",
+      "instructors": [
+        "Damian \"Grzebyk\" Wójtowicz",
+        "Kasia \"Ruda\" Kulesa"
+      ],
+      "start_date": "2026-09-02",
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata",
+      "start_time": "20:25",
+      "day_of_week": "tuesday",
+      "room_number": 3,
+      "level": "silver",
+      "instructors": [
+        "Otko Bat",
+        "Wiktoria \"Vika\" Lassak"
+      ],
+      "start_date": "2026-07-07",
+      "is_cancelled": false
+    },
+    {
+      "name": "Salsa",
+      "start_time": "20:25",
+      "day_of_week": "monday",
+      "room_number": 3,
+      "level": "road-to-gold",
+      "instructors": [
+        "Paweł Bulenda",
+        "Danusia Pietrzak"
+      ],
+      "start_date": "2026-08-31",
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata",
+      "start_time": "20:25",
+      "day_of_week": "thursday",
+      "room_number": 2,
+      "level": "bronze",
+      "instructors": [
+        "Justyna Sarzyńska",
+        "Kuba Tracz"
+      ],
+      "start_date": "2026-10-22",
+      "is_cancelled": false
+    },
+    {
+      "name": "Salsa",
+      "start_time": "20:25",
+      "day_of_week": "wednesday",
+      "room_number": 5,
+      "level": "silver",
+      "instructors": [
+        "Aga \"Monter\" Kolasa",
+        "Łukasz Zawora"
+      ],
+      "start_date": "2026-11-18",
+      "is_cancelled": false
+    },
+    {
+      "name": "Salsa",
+      "start_time": "20:25",
+      "day_of_week": "thursday",
+      "room_number": 4,
+      "level": "silver",
+      "instructors": [
+        "Kasia \"Ruda\" Kulesa",
+        "Łukasz Zawora"
+      ],
+      "start_date": null,
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata",
+      "start_time": "20:25",
+      "day_of_week": "monday",
+      "room_number": 2,
+      "level": "bronze",
+      "instructors": [
+        "Ela Stępień",
+        "Piotr Węgrzynek"
+      ],
+      "start_date": "2026-03-16",
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata",
+      "start_time": "20:25",
+      "day_of_week": "tuesday",
+      "room_number": 1,
+      "level": "bronze",
+      "instructors": [
+        "Kornel Cebulski",
+        "Catharine Zaidan"
+      ],
+      "start_date": "2026-04-07",
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachazouk",
+      "start_time": "20:25",
+      "day_of_week": "tuesday",
+      "room_number": 5,
+      "level": "silver",
+      "instructors": [
+        "Natalia Gwoźdź",
+        "Patryk Jas"
+      ],
+      "start_date": "2026-03-10",
+      "is_cancelled": false
+    },
+    {
+      "name": "Salsa",
+      "start_time": "20:25",
+      "day_of_week": "monday",
+      "room_number": 4,
+      "level": "bronze",
+      "instructors": [
+        "Aga \"Monter\" Kolasa",
+        "Łukasz Zawora"
+      ],
+      "start_date": "2026-10-05",
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata",
+      "start_time": "20:25",
+      "day_of_week": "wednesday",
+      "room_number": 4,
+      "level": "silver",
+      "instructors": [
+        "Julka Pawlik",
+        "Mateusz Warzecha"
+      ],
+      "start_date": null,
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata od podstaw",
+      "start_time": "20:25",
+      "day_of_week": "tuesday",
+      "room_number": 2,
+      "level": "tutorial",
+      "instructors": [
+        "Justyna Sarzyńska",
+        "Kuba Tracz"
+      ],
+      "start_date": "2026-12-08",
+      "is_cancelled": false
+    },
+    {
+      "name": "Salsa",
+      "start_time": "20:25",
+      "day_of_week": "tuesday",
+      "room_number": 4,
+      "level": "silver",
+      "instructors": [
+        "Ewelina Husarz",
+        "Paweł Bulenda"
+      ],
+      "start_date": null,
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata",
+      "start_time": "20:25",
+      "day_of_week": "monday",
+      "room_number": 1,
+      "level": "silver",
+      "instructors": [
+        "Michał Kostarz",
+        "Paulina \"Paula\" Laskowska"
+      ],
+      "start_date": "2026-03-16",
+      "is_cancelled": false
+    },
+    {
+      "name": "Salsa",
+      "start_time": "21:30",
+      "day_of_week": "monday",
+      "room_number": 3,
+      "level": "road-to-gold",
+      "instructors": [
+        "Paweł Bulenda",
+        "Danusia Pietrzak"
+      ],
+      "start_date": "2026-08-31",
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata Impro",
+      "start_time": "21:30",
+      "day_of_week": "thursday",
+      "room_number": 1,
+      "level": "road-to-gold",
+      "instructors": [
+        "Dominik Sambor"
+      ],
+      "start_date": null,
+      "is_cancelled": false
+    },
+    {
+      "name": "Bachata Ladies Styling",
+      "start_time": "21:30",
+      "day_of_week": "wednesday",
+      "room_number": 3,
+      "level": "open",
+      "instructors": [
+        "Monika Cichy"
+      ],
+      "start_date": "2026-11-18",
+      "is_cancelled": false
+    },
+    {
+      "name": "PRAKTIS",
+      "start_time": "22:35",
+      "day_of_week": "thursday",
+      "room_number": 1,
+      "level": "open",
+      "instructors": [],
+      "start_date": null,
+      "is_cancelled": false
+    },
+    {
+      "name": "PRAKTIS",
+      "start_time": "22:35",
+      "day_of_week": "wednesday",
+      "room_number": 1,
+      "level": "open",
+      "instructors": [],
+      "start_date": null,
+      "is_cancelled": false
+    }
+  ]
+}
