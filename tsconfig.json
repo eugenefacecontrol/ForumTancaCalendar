@@ -1,1 +1,1 @@
-{"compilerOptions":{"target":"ES2022","module":"NodeNext","moduleResolution":"NodeNext","lib":["ES2022","DOM","DOM.Iterable"],"strict":true,"noEmit":true,"allowImportingTsExtensions":true,"types":["node"]},"include":["src","tests","playwright.config.ts"]}
+{"compilerOptions":{"target":"ES2022","module":"NodeNext","moduleResolution":"NodeNext","lib":["ES2022","DOM","DOM.Iterable"],"resolveJsonModule":true,"strict":true,"noEmit":true,"allowImportingTsExtensions":true,"types":["node"]},"include":["src","tests","playwright.config.ts"]}

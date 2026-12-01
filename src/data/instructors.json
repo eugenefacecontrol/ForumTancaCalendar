@@ -1,0 +1,407 @@
+{
+  "source": "https://forumtanca.pl/o-nas",
+  "fetchedAt": "2026-12-01T15:28:05.574Z",
+  "profiles": [
+    {
+      "name": "Julka Pawlik",
+      "bio": "Koloruje ruchem, karmiąc się tańcem :) Jestem instruktorką, choreografką i trenerką świadomej pracy z ciałem na pełen etat. Uczę tańca bez filtrów. Podróżując w bachacie zarażam miłością do tańca socialowego. Wpadaj do mnie na zajęcia naładować swoje akumulatory poszerzając wachlarz swoich umiejętności. Pokaże Ci jak wytańczyć siebie w tańcu. ps. To co, porzeźbimy coś wspólnie? ;) ",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/ea5dab33-e643-4c70-8fdf-0119ff554c40.jpg",
+      "styles": [
+        "Bachata",
+        "Solo",
+        "Izolacje"
+      ]
+    },
+    {
+      "name": "Aga \"Monter\" Kolasa",
+      "bio": "Agnieszka lubi pieski i trochę tańczyć. ",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/b0bf2c14-8f3d-4a5a-a658-a8288c4c289a.jpg",
+      "styles": [
+        "Salsa"
+      ]
+    },
+    {
+      "name": "Michalina \"Misia\" Kuklińska",
+      "bio": "Taniec to moja codzienność i sposób wyrażania siebie. Łączę kobiecą energię, luz i konkretne podejście do techniki. Na zajęciach dbam o to, żeby było swobodnie, ale z efektem ;)",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/25d92c49-c489-431f-a6d2-b1a81bc87de5.jpeg",
+      "styles": [
+        "Bachata",
+        "Izolacje"
+      ]
+    },
+    {
+      "name": "Michał \"Majki\" Jewuła",
+      "bio": "Kwintesencją tańca jest dla mnie dobra zabawa, dlatego na moich zajęciach nie doświadczysz czegoś takiego jak nuda. ",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/3c135c12-0f29-4269-9d06-6865b68fca6d.PNG",
+      "styles": [
+        "Bachata"
+      ]
+    },
+    {
+      "name": "Justyna Sarzyńska",
+      "bio": "Dyplomowana pedagożka, tancerka i instruktorka z 10 letnim doświadczeniem. Certyfikowana instruktorka bachaty pierwszej edycji ESENCIA Method, stworzonej przez Marco & Sarę oraz Gero w Madrycie. Trenerka prestiżowej formacji Grupo Esencia w Polsce oraz współorganizatorka festiwalu Vibras - Cracow Bachata Festival. Jej zajęcia to mieszanka techniki, humoru i kobiecości :)",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/98c04c1e-ec77-4fe3-8f78-931c2c857121.jpeg",
+      "styles": [
+        "Bachata"
+      ]
+    },
+    {
+      "name": "Kuba Tracz",
+      "bio": "Certyfikowany instruktor bachaty pierwszej edycji ESENCIA Method, stworzonej przez Gero, Marco i Sarę. Trener prestiżowej Grupo Esencia w Polsce oraz współorganizator VIBRAS Cracow Bachata Festival. Zajęcia ze mną to wybuchowa mieszkanka energii, techniki i musicality!",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/7c9295ea-2a7c-4350-b5ea-a9adc350f844.jpeg",
+      "styles": [
+        "Bachata"
+      ]
+    },
+    {
+      "name": "Łukasz Zawora",
+      "bio": "",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/49619171-1733-43c8-bc70-bde0b9976e09.jpg",
+      "styles": [
+        "Salsa",
+        "Izolacje"
+      ]
+    },
+    {
+      "name": "Paweł Bulenda",
+      "bio": "Już od dekady - \"Cubana\" przede wszystkim! Z naciskiem na technikę, socjal i musicality. W wolnych chwilach muzyk i \"El Jefe\" w kubańskim zespole \"Tingo Talango\"",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/345a021a-b57f-4f0e-8c3e-160d5c2aa3fc.jpg",
+      "styles": [
+        "Salsa"
+      ]
+    },
+    {
+      "name": "Catharine Zaidan",
+      "bio": "",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/77392052-e8fe-48a4-a698-6c93b8e4fea0.JPG",
+      "styles": [
+        "Bachata"
+      ]
+    },
+    {
+      "name": "Kornel Cebulski",
+      "bio": "",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/b6dcdc35-7b97-4e0c-bbbf-ab322ae2d34d.JPG",
+      "styles": [
+        "Bachata"
+      ]
+    },
+    {
+      "name": "Dominik Sambor",
+      "bio": "Sztuki walki, czasem taniec. Głównie nie wie o co chodzi. ",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/b989ffe6-57b9-48cd-86de-9127a114d34a.jpg",
+      "styles": [
+        "Bachata",
+        "Izolacje",
+        "Solo"
+      ]
+    },
+    {
+      "name": "Paulina Czachor",
+      "bio": "Pasjonatka szeroko pojetego TAŃCA! Nie uczę perfekcji — uczę czucia. Kocham ludzi, spontaniczne procesy i momenty. W mojej przestrzeni kobiecość wychodzi na swoich zasadach — bez schematów, bez „powinnaś”, za to z dużą dawką prawdy i wolności.I jakoś tak się składa, że przyciągam kobiety, które uwielbiam ✨ ",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/4e7cdc75-dbe1-4a55-84ae-5ed0afbdd059.jpeg",
+      "styles": [
+        "Bachata",
+        "Solo"
+      ]
+    },
+    {
+      "name": "Damian \"Grzebyk\" Wójtowicz",
+      "bio": "Krąży powszechna opinia, że Grzebyk, gdy był mały, wpadł do kociołka z białym proszkiem, co czyni go kubańską wersją Obeliksa — co regularnie udowadnia na zajęciach.",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/e0bed889-bb66-413a-a22a-907ef1381612.jpg",
+      "styles": [
+        "Salsa"
+      ]
+    },
+    {
+      "name": "Hania Nazarenko",
+      "bio": "",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/963b1237-bd83-4b9d-aac1-a4e7e94f8cf6.jpg",
+      "styles": [
+        "Bachata",
+        "Izolacje"
+      ]
+    },
+    {
+      "name": "Danusia Pietrzak",
+      "bio": "Jestem najdłużej ucząca i czynną instruktorka w Krakowie. Uczę salsy kubańskiej która jest mi najbliższa, ale określam się jako polidancer ;)",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/7c5b4b67-c88d-4330-82d7-a77bbb10e7f2.JPG",
+      "styles": [
+        "Solo",
+        "Salsa"
+      ]
+    },
+    {
+      "name": "Ania Orlińska",
+      "bio": "",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/b04ceee9-f60f-48d3-868e-b97bdb82b522.jpg",
+      "styles": [
+        "Bachata",
+        "Solo",
+        "Izolacje"
+      ]
+    },
+    {
+      "name": "Kasia \"Ruda\" Kulesa",
+      "bio": "",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/dbfa5b0f-6fec-4506-9bf1-dbbc2d0f760c.png",
+      "styles": [
+        "Salsa"
+      ]
+    },
+    {
+      "name": "Alessandra \"Alex\" Iovino",
+      "bio": "Rama, preparacje i rytm są dla mnie podstawą dobrego tańca. Tak, nawet jak tańczysz impro. ;) Nie umiem zrobić idealnego basica, dlatego robię footworki. Po więcej rad jak ograć system, zapraszam na moje zajęcia.",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/91db5141-fa71-4a49-b754-008b65e56b09.jpeg",
+      "styles": [
+        "Bachata",
+        "Izolacje"
+      ]
+    },
+    {
+      "name": "Ela Stępień",
+      "bio": "",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/edc4aeed-153d-423f-8a61-e72a4ae4f637.JPG",
+      "styles": [
+        "Bachata"
+      ]
+    },
+    {
+      "name": "Ewelina Anczewska",
+      "bio": "",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/1dc7a64f-36d7-4ba1-bde1-a48f107665f6.JPG",
+      "styles": [
+        "Bachata"
+      ]
+    },
+    {
+      "name": "Ewelina Husarz",
+      "bio": "Uważam, że taniec to przede wszystkim emocje – dla mnie najczęściej jest to radość i dlatego na parkiecie niemal zawsze zobaczycie mnie z szerokim uśmiechem. Właśnie to staram się przekazywać na zajęciach, w swobodnej atmosferze: technika, ale także dużo uśmiechu i pozytywnej energii.",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/36018579-6e1e-481a-95c6-1186832593c4.jpg",
+      "styles": [
+        "Salsa"
+      ]
+    },
+    {
+      "name": "Ilona \"Mucha\" Ułamek",
+      "bio": "Tańczę od dziecka i do dziś nie znalazłam powodu, żeby przestać. Dzielę się swoim doświadczeniem jako instruktorka i performerka sceniczna - z pasją i świadomością łączę różne style, dopasowując je do ludzi, ich energii i celów. Specjalizuję się również w tworzeniu wymarzonych pierwszych tańców, które stają się pięknym wspomnieniem na całe życie. Moją największą zaletą / wadą (*niepotrzebne skreślić 😉) jest perfekcjonizm: stawiam na jakość, ale pomagam też wydobyć energię i emocje, bo to one robią efekt wow. Mam oko do detali, ale przede wszystkim serce do ludzi. 💜",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/97695f63-c351-4ff3-9784-ab29b16ebf37.jpg",
+      "styles": [
+        "High Heels",
+        "Salsa"
+      ]
+    },
+    {
+      "name": "Kamila \"Kama\" Malawska",
+      "bio": "Łączę nienaganną technikę z potężną dawką pozytywnego szaleństwa, wypracowaną przez lata jako tancerka i instruktorka Urbankiz. Na parkiecie stawiam na radosny luz i energię, która po prostu zaraża!",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/adb9b120-6453-4fb8-8b88-9c558a73fd89.png",
+      "styles": [
+        "Urban Kiz"
+      ]
+    },
+    {
+      "name": "Krzysiek Zięba",
+      "bio": "",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/16f5f537-9950-4370-ad2a-8ce83bb6e3fe.JPG",
+      "styles": [
+        "Bachata"
+      ]
+    },
+    {
+      "name": "Maciek Dyluś",
+      "bio": "",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/c3fa53fb-82f2-4ecc-9148-927300a38479.jpeg",
+      "styles": [
+        "Bachata"
+      ]
+    },
+    {
+      "name": "Maria \"Mery\" Latocha",
+      "bio": "Fanka kubańskiego oldschoolu, timbowego piana i majtania spódnicą do afro. Spektrum taneczne: od klasycznych point po srogie partery. W wolnych chwilach uprawiam parkietowe karaoke. Jakbym dziś powiedziała pani od wf-u, że tańczę, to by mi nie uwierzyła (o ile by mnie poznała, bo rzadko mnie widywała). Wiem, jak to jest uczyć się w bólach, więc tłumaczę jak krowie na rowie. A jak zapomnę - pamiętajcie, że na moich zajęciach nie ma głupich pytań! A są dygresje i śmichy-chichy.",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/e234fe77-6307-4448-8c0f-6bd9d0ae0dca.jpg",
+      "styles": [
+        "Salsa"
+      ]
+    },
+    {
+      "name": "Martyna Sasak",
+      "bio": "Stawiam autentyczność ponad perfekcję ale i tak z zawziętością będę Cię cisnąć z podstaw Urbankiz. Jak się uzewnętrzniać to na solidnych fundamentach :)",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/5d31db48-fbe4-446c-bb55-ee1100247f50.JPG",
+      "styles": [
+        "Urban Kiz"
+      ]
+    },
+    {
+      "name": "Mateusz Budzicz",
+      "bio": "Człowiek wielu talentów, filantrop, osoba nieszablonowa, nieosiągalny dla bytów tego świata, skromny ale zarazem lubiący pokazać złoty perłowy pazur, naszpikowany ekspresyjnym wyrażaniem siebie twórca. Lubię też pieski, kotki i inne zwierzątka.",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/42632c48-1653-47ef-9240-abb493546a18.jpeg",
+      "styles": [
+        "Bachata",
+        "Izolacje"
+      ]
+    },
+    {
+      "name": "Mateusz Sasak",
+      "bio": "Jedyną rzeczą której żałuję w swoim życiu jest to, że przez 13 lat tańczyłem coś innego, niż Urbankiz. Nie potwatrzaj tego błędu - zacznij tańczyć Urbankiz już dziś!",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/d6a9946f-b478-49c3-b217-db74c2edfa56.JPG",
+      "styles": [
+        "Urban Kiz"
+      ]
+    },
+    {
+      "name": "Mateusz Warzecha",
+      "bio": "Na moich zajęciach serwuję dużą dawkę techniki polaną gęstym sosem uśmiechu i energii. Odczarowuję taniec i udowadniam że jest dla każdego!:) przyjdź, poczuj, przekonaj się :)",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/91d5aa1b-2f29-484e-badc-6d254a49f18e.jpg",
+      "styles": [
+        "Bachata"
+      ]
+    },
+    {
+      "name": "Michał Furdyna",
+      "bio": "",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/299bee11-c54a-4f39-9bc5-a7e1db0c30cd.JPG",
+      "styles": [
+        "Salsa"
+      ]
+    },
+    {
+      "name": "Michał Kostarz",
+      "bio": "",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/7bc258a4-b316-4f03-a2da-f442cb3391bc.jpeg",
+      "styles": [
+        "Bachata"
+      ]
+    },
+    {
+      "name": "Monika Cichy",
+      "bio": "",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/e02fbff7-5e52-4d15-9c8f-a5fde9a6bc7f.JPG",
+      "styles": [
+        "Bachata",
+        "Izolacje"
+      ]
+    },
+    {
+      "name": "Natalia Gwoźdź",
+      "bio": "Na zajęciach łączę technikę, flow i dobrą energię. Uczymy bachaty z elementami bachazouka, które pomagają tańczyć płynniej i bardziej świadomie. Dbam o atmosferę, rozwój i komfort w parze — bo najlepszy progres jest wtedy, gdy taniec naprawdę sprawia przyjemność. A dobry „tap”? Zawsze na miejscu.",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/f5bb0ac2-52e2-471a-b70b-4c0a79d6a469.jpeg",
+      "styles": [
+        "Bachata"
+      ]
+    },
+    {
+      "name": "Ola Byra",
+      "bio": "",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/c1f85c42-9d07-4b4b-b8ac-af9976f1c402.jpg",
+      "styles": [
+        "High Heels"
+      ]
+    },
+    {
+      "name": "Ola Sokół",
+      "bio": "",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/658aa12f-792e-4d41-a78f-2bcb7c8ef016.JPG",
+      "styles": [
+        "Solo"
+      ]
+    },
+    {
+      "name": "Otko Bat",
+      "bio": "",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/22a8761c-a172-4974-ada3-18b965f13baa.jpeg",
+      "styles": [
+        "Bachata"
+      ]
+    },
+    {
+      "name": "Patryk Jas",
+      "bio": "Bachata + zouk = mój klimat 🔥 Lubię płynność, zabawę ruchem i dobrą energię na parkiecie. Na zajęciach stawiam na feeling, kontrolę ciała i to, żeby taniec naprawdę był przyjemny dla obu stron. ",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/dc3ffe28-b7be-440b-ba71-dd5b03786487.jpeg",
+      "styles": [
+        "Bachata"
+      ]
+    },
+    {
+      "name": "Paulina \"Paula\" Laskowska",
+      "bio": "",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/2d43c4cf-ef55-4176-bb98-6452a75f8c43.jpg",
+      "styles": [
+        "Bachata"
+      ]
+    },
+    {
+      "name": "Paweł Kózka",
+      "bio": "",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/9af2e404-ae2c-4e99-a446-de8db2134fb9.png",
+      "styles": [
+        "Urban Kiz"
+      ]
+    },
+    {
+      "name": "Piotr Węgrzynek",
+      "bio": "",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/8a3659a9-fe40-4abb-b30e-b006df0e52a6.jpg",
+      "styles": [
+        "Bachata"
+      ]
+    },
+    {
+      "name": "Sebastian Legawiec",
+      "bio": "Kroki to tylko początek. Najlepsze jest to, co dzieje się między nimi - energia, emocje i prawdziwe flow. Pasji nie uczę - pasją zarażam :)",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/570c862f-d586-4703-994c-4f04e1367487.jpg",
+      "styles": [
+        "Bachata"
+      ]
+    },
+    {
+      "name": "Wiktoria \"Vika\" Lassak",
+      "bio": "",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/12dd75cd-7958-4360-aca8-9dbc60bed561.png",
+      "styles": [
+        "Bachata"
+      ]
+    },
+    {
+      "name": "Amelia",
+      "bio": "",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/17b30a63-a907-4baa-b67d-fadecab96eb0.jpeg",
+      "styles": []
+    },
+    {
+      "name": "Gosia",
+      "bio": "",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/e38ea0a6-7ccb-452e-9f61-5318b90aab83.jpeg",
+      "styles": []
+    },
+    {
+      "name": "Natalia",
+      "bio": "",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/cfd3e371-3ca3-4bcd-9850-7058e4f76bf5.jpg",
+      "styles": []
+    },
+    {
+      "name": "Weronika",
+      "bio": "",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/44bd4cba-3631-4ca4-8cad-9b51f12ec857.JPG",
+      "styles": []
+    },
+    {
+      "name": "Zosia",
+      "bio": "",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/c55d6c7d-1585-4a04-9868-95fef23d94e1.jpeg",
+      "styles": []
+    },
+    {
+      "name": "Zuzia",
+      "bio": "",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/62277e91-9bc7-41ba-a3f1-1f5d2b7c9c3b.jpeg",
+      "styles": []
+    },
+    {
+      "name": "Zosia L.",
+      "bio": "",
+      "photo": "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/46b27913-9fcd-4df5-a581-3b0787c179aa.PNG",
+      "styles": []
+    }
+  ]
+}

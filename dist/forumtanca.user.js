@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Forum Tańca Calendar
 // @namespace    forumtanca-calendar
-// @version      0.1.0
+// @version      0.2.0
 // @description  Dodaj zajęcia Forum Tańca do Apple Calendar lub Google Calendar.
 // @match        https://forumtanca.pl/*
 // @match        https://www.forumtanca.pl/*
@@ -230,18 +230,588 @@
     return observer;
   }
 
+  // src/data/instructors.json
+  var instructors_default = {
+    source: "https://forumtanca.pl/o-nas",
+    fetchedAt: "2026-12-01T15:28:05.574Z",
+    profiles: [
+      {
+        name: "Julka Pawlik",
+        bio: "Koloruje ruchem, karmi\u0105c si\u0119 ta\u0144cem :) Jestem instruktork\u0105, choreografk\u0105 i trenerk\u0105 \u015Bwiadomej pracy z cia\u0142em na pe\u0142en etat. Ucz\u0119 ta\u0144ca bez filtr\xF3w. Podr\xF3\u017Cuj\u0105c w bachacie zara\u017Cam mi\u0142o\u015Bci\u0105 do ta\u0144ca socialowego. Wpadaj do mnie na zaj\u0119cia na\u0142adowa\u0107 swoje akumulatory poszerzaj\u0105c wachlarz swoich umiej\u0119tno\u015Bci. Poka\u017Ce Ci jak wyta\u0144czy\u0107 siebie w ta\u0144cu. ps. To co, porze\u017Abimy co\u015B wsp\xF3lnie? ;) ",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/ea5dab33-e643-4c70-8fdf-0119ff554c40.jpg",
+        styles: [
+          "Bachata",
+          "Solo",
+          "Izolacje"
+        ]
+      },
+      {
+        name: 'Aga "Monter" Kolasa',
+        bio: "Agnieszka lubi pieski i troch\u0119 ta\u0144czy\u0107. ",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/b0bf2c14-8f3d-4a5a-a658-a8288c4c289a.jpg",
+        styles: [
+          "Salsa"
+        ]
+      },
+      {
+        name: 'Michalina "Misia" Kukli\u0144ska',
+        bio: "Taniec to moja codzienno\u015B\u0107 i spos\xF3b wyra\u017Cania siebie. \u0141\u0105cz\u0119 kobiec\u0105 energi\u0119, luz i konkretne podej\u015Bcie do techniki. Na zaj\u0119ciach dbam o to, \u017Ceby by\u0142o swobodnie, ale z efektem ;)",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/25d92c49-c489-431f-a6d2-b1a81bc87de5.jpeg",
+        styles: [
+          "Bachata",
+          "Izolacje"
+        ]
+      },
+      {
+        name: 'Micha\u0142 "Majki" Jewu\u0142a',
+        bio: "Kwintesencj\u0105 ta\u0144ca jest dla mnie dobra zabawa, dlatego na moich zaj\u0119ciach nie do\u015Bwiadczysz czego\u015B takiego jak nuda. ",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/3c135c12-0f29-4269-9d06-6865b68fca6d.PNG",
+        styles: [
+          "Bachata"
+        ]
+      },
+      {
+        name: "Justyna Sarzy\u0144ska",
+        bio: "Dyplomowana pedago\u017Cka, tancerka i instruktorka z 10 letnim do\u015Bwiadczeniem. Certyfikowana instruktorka bachaty pierwszej edycji ESENCIA Method, stworzonej przez Marco & Sar\u0119 oraz Gero w Madrycie. Trenerka presti\u017Cowej formacji Grupo Esencia w Polsce oraz wsp\xF3\u0142organizatorka festiwalu Vibras - Cracow Bachata Festival. Jej zaj\u0119cia to mieszanka techniki, humoru i kobieco\u015Bci :)",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/98c04c1e-ec77-4fe3-8f78-931c2c857121.jpeg",
+        styles: [
+          "Bachata"
+        ]
+      },
+      {
+        name: "Kuba Tracz",
+        bio: "Certyfikowany instruktor bachaty pierwszej edycji ESENCIA Method, stworzonej przez Gero, Marco i Sar\u0119. Trener presti\u017Cowej Grupo Esencia w Polsce oraz wsp\xF3\u0142organizator VIBRAS Cracow Bachata Festival. Zaj\u0119cia ze mn\u0105 to wybuchowa mieszkanka energii, techniki i musicality!",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/7c9295ea-2a7c-4350-b5ea-a9adc350f844.jpeg",
+        styles: [
+          "Bachata"
+        ]
+      },
+      {
+        name: "\u0141ukasz Zawora",
+        bio: "",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/49619171-1733-43c8-bc70-bde0b9976e09.jpg",
+        styles: [
+          "Salsa",
+          "Izolacje"
+        ]
+      },
+      {
+        name: "Pawe\u0142 Bulenda",
+        bio: 'Ju\u017C od dekady - "Cubana" przede wszystkim! Z naciskiem na technik\u0119, socjal i musicality. W wolnych chwilach muzyk i "El Jefe" w kuba\u0144skim zespole "Tingo Talango"',
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/345a021a-b57f-4f0e-8c3e-160d5c2aa3fc.jpg",
+        styles: [
+          "Salsa"
+        ]
+      },
+      {
+        name: "Catharine Zaidan",
+        bio: "",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/77392052-e8fe-48a4-a698-6c93b8e4fea0.JPG",
+        styles: [
+          "Bachata"
+        ]
+      },
+      {
+        name: "Kornel Cebulski",
+        bio: "",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/b6dcdc35-7b97-4e0c-bbbf-ab322ae2d34d.JPG",
+        styles: [
+          "Bachata"
+        ]
+      },
+      {
+        name: "Dominik Sambor",
+        bio: "Sztuki walki, czasem taniec. G\u0142\xF3wnie nie wie o co chodzi. ",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/b989ffe6-57b9-48cd-86de-9127a114d34a.jpg",
+        styles: [
+          "Bachata",
+          "Izolacje",
+          "Solo"
+        ]
+      },
+      {
+        name: "Paulina Czachor",
+        bio: "Pasjonatka szeroko pojetego TA\u0143CA! Nie ucz\u0119 perfekcji \u2014 ucz\u0119 czucia. Kocham ludzi, spontaniczne procesy i momenty. W mojej przestrzeni kobieco\u015B\u0107 wychodzi na swoich zasadach \u2014 bez schemat\xF3w, bez \u201Epowinna\u015B\u201D, za to z du\u017C\u0105 dawk\u0105 prawdy i wolno\u015Bci.I jako\u015B tak si\u0119 sk\u0142ada, \u017Ce przyci\u0105gam kobiety, kt\xF3re uwielbiam \u2728 ",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/4e7cdc75-dbe1-4a55-84ae-5ed0afbdd059.jpeg",
+        styles: [
+          "Bachata",
+          "Solo"
+        ]
+      },
+      {
+        name: 'Damian "Grzebyk" W\xF3jtowicz',
+        bio: "Kr\u0105\u017Cy powszechna opinia, \u017Ce Grzebyk, gdy by\u0142 ma\u0142y, wpad\u0142 do kocio\u0142ka z bia\u0142ym proszkiem, co czyni go kuba\u0144sk\u0105 wersj\u0105 Obeliksa \u2014 co regularnie udowadnia na zaj\u0119ciach.",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/e0bed889-bb66-413a-a22a-907ef1381612.jpg",
+        styles: [
+          "Salsa"
+        ]
+      },
+      {
+        name: "Hania Nazarenko",
+        bio: "",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/963b1237-bd83-4b9d-aac1-a4e7e94f8cf6.jpg",
+        styles: [
+          "Bachata",
+          "Izolacje"
+        ]
+      },
+      {
+        name: "Danusia Pietrzak",
+        bio: "Jestem najd\u0142u\u017Cej ucz\u0105ca i czynn\u0105 instruktorka w Krakowie. Ucz\u0119 salsy kuba\u0144skiej kt\xF3ra jest mi najbli\u017Csza, ale okre\u015Blam si\u0119 jako polidancer ;)",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/7c5b4b67-c88d-4330-82d7-a77bbb10e7f2.JPG",
+        styles: [
+          "Solo",
+          "Salsa"
+        ]
+      },
+      {
+        name: "Ania Orli\u0144ska",
+        bio: "",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/b04ceee9-f60f-48d3-868e-b97bdb82b522.jpg",
+        styles: [
+          "Bachata",
+          "Solo",
+          "Izolacje"
+        ]
+      },
+      {
+        name: 'Kasia "Ruda" Kulesa',
+        bio: "",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/dbfa5b0f-6fec-4506-9bf1-dbbc2d0f760c.png",
+        styles: [
+          "Salsa"
+        ]
+      },
+      {
+        name: 'Alessandra "Alex" Iovino',
+        bio: "Rama, preparacje i rytm s\u0105 dla mnie podstaw\u0105 dobrego ta\u0144ca. Tak, nawet jak ta\u0144czysz impro. ;) Nie umiem zrobi\u0107 idealnego basica, dlatego robi\u0119 footworki. Po wi\u0119cej rad jak ogra\u0107 system, zapraszam na moje zaj\u0119cia.",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/91db5141-fa71-4a49-b754-008b65e56b09.jpeg",
+        styles: [
+          "Bachata",
+          "Izolacje"
+        ]
+      },
+      {
+        name: "Ela St\u0119pie\u0144",
+        bio: "",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/edc4aeed-153d-423f-8a61-e72a4ae4f637.JPG",
+        styles: [
+          "Bachata"
+        ]
+      },
+      {
+        name: "Ewelina Anczewska",
+        bio: "",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/1dc7a64f-36d7-4ba1-bde1-a48f107665f6.JPG",
+        styles: [
+          "Bachata"
+        ]
+      },
+      {
+        name: "Ewelina Husarz",
+        bio: "Uwa\u017Cam, \u017Ce taniec to przede wszystkim emocje \u2013 dla mnie najcz\u0119\u015Bciej jest to rado\u015B\u0107 i dlatego na parkiecie niemal zawsze zobaczycie mnie z szerokim u\u015Bmiechem. W\u0142a\u015Bnie to staram si\u0119 przekazywa\u0107 na zaj\u0119ciach, w swobodnej atmosferze: technika, ale tak\u017Ce du\u017Co u\u015Bmiechu i pozytywnej energii.",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/36018579-6e1e-481a-95c6-1186832593c4.jpg",
+        styles: [
+          "Salsa"
+        ]
+      },
+      {
+        name: 'Ilona "Mucha" U\u0142amek',
+        bio: "Ta\u0144cz\u0119 od dziecka i do dzi\u015B nie znalaz\u0142am powodu, \u017Ceby przesta\u0107. Dziel\u0119 si\u0119 swoim do\u015Bwiadczeniem jako instruktorka i performerka sceniczna - z pasj\u0105 i \u015Bwiadomo\u015Bci\u0105 \u0142\u0105cz\u0119 r\xF3\u017Cne style, dopasowuj\u0105c je do ludzi, ich energii i cel\xF3w. Specjalizuj\u0119 si\u0119 r\xF3wnie\u017C w tworzeniu wymarzonych pierwszych ta\u0144c\xF3w, kt\xF3re staj\u0105 si\u0119 pi\u0119knym wspomnieniem na ca\u0142e \u017Cycie. Moj\u0105 najwi\u0119ksz\u0105 zalet\u0105 / wad\u0105 (*niepotrzebne skre\u015Bli\u0107 \u{1F609}) jest perfekcjonizm: stawiam na jako\u015B\u0107, ale pomagam te\u017C wydoby\u0107 energi\u0119 i emocje, bo to one robi\u0105 efekt wow. Mam oko do detali, ale przede wszystkim serce do ludzi. \u{1F49C}",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/97695f63-c351-4ff3-9784-ab29b16ebf37.jpg",
+        styles: [
+          "High Heels",
+          "Salsa"
+        ]
+      },
+      {
+        name: 'Kamila "Kama" Malawska',
+        bio: "\u0141\u0105cz\u0119 nienagann\u0105 technik\u0119 z pot\u0119\u017Cn\u0105 dawk\u0105 pozytywnego szale\u0144stwa, wypracowan\u0105 przez lata jako tancerka i instruktorka Urbankiz. Na parkiecie stawiam na radosny luz i energi\u0119, kt\xF3ra po prostu zara\u017Ca!",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/adb9b120-6453-4fb8-8b88-9c558a73fd89.png",
+        styles: [
+          "Urban Kiz"
+        ]
+      },
+      {
+        name: "Krzysiek Zi\u0119ba",
+        bio: "",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/16f5f537-9950-4370-ad2a-8ce83bb6e3fe.JPG",
+        styles: [
+          "Bachata"
+        ]
+      },
+      {
+        name: "Maciek Dylu\u015B",
+        bio: "",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/c3fa53fb-82f2-4ecc-9148-927300a38479.jpeg",
+        styles: [
+          "Bachata"
+        ]
+      },
+      {
+        name: 'Maria "Mery" Latocha',
+        bio: "Fanka kuba\u0144skiego oldschoolu, timbowego piana i majtania sp\xF3dnic\u0105 do afro. Spektrum taneczne: od klasycznych point po srogie partery. W wolnych chwilach uprawiam parkietowe karaoke. Jakbym dzi\u015B powiedzia\u0142a pani od wf-u, \u017Ce ta\u0144cz\u0119, to by mi nie uwierzy\u0142a (o ile by mnie pozna\u0142a, bo rzadko mnie widywa\u0142a). Wiem, jak to jest uczy\u0107 si\u0119 w b\xF3lach, wi\u0119c t\u0142umacz\u0119 jak krowie na rowie. A jak zapomn\u0119 - pami\u0119tajcie, \u017Ce na moich zaj\u0119ciach nie ma g\u0142upich pyta\u0144! A s\u0105 dygresje i \u015Bmichy-chichy.",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/e234fe77-6307-4448-8c0f-6bd9d0ae0dca.jpg",
+        styles: [
+          "Salsa"
+        ]
+      },
+      {
+        name: "Martyna Sasak",
+        bio: "Stawiam autentyczno\u015B\u0107 ponad perfekcj\u0119 ale i tak z zawzi\u0119to\u015Bci\u0105 b\u0119d\u0119 Ci\u0119 cisn\u0105\u0107 z podstaw Urbankiz. Jak si\u0119 uzewn\u0119trznia\u0107 to na solidnych fundamentach :)",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/5d31db48-fbe4-446c-bb55-ee1100247f50.JPG",
+        styles: [
+          "Urban Kiz"
+        ]
+      },
+      {
+        name: "Mateusz Budzicz",
+        bio: "Cz\u0142owiek wielu talent\xF3w, filantrop, osoba nieszablonowa, nieosi\u0105galny dla byt\xF3w tego \u015Bwiata, skromny ale zarazem lubi\u0105cy pokaza\u0107 z\u0142oty per\u0142owy pazur, naszpikowany ekspresyjnym wyra\u017Caniem siebie tw\xF3rca. Lubi\u0119 te\u017C pieski, kotki i inne zwierz\u0105tka.",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/42632c48-1653-47ef-9240-abb493546a18.jpeg",
+        styles: [
+          "Bachata",
+          "Izolacje"
+        ]
+      },
+      {
+        name: "Mateusz Sasak",
+        bio: "Jedyn\u0105 rzecz\u0105 kt\xF3rej \u017Ca\u0142uj\u0119 w swoim \u017Cyciu jest to, \u017Ce przez 13 lat ta\u0144czy\u0142em co\u015B innego, ni\u017C Urbankiz. Nie potwatrzaj tego b\u0142\u0119du - zacznij ta\u0144czy\u0107 Urbankiz ju\u017C dzi\u015B!",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/d6a9946f-b478-49c3-b217-db74c2edfa56.JPG",
+        styles: [
+          "Urban Kiz"
+        ]
+      },
+      {
+        name: "Mateusz Warzecha",
+        bio: "Na moich zaj\u0119ciach serwuj\u0119 du\u017C\u0105 dawk\u0119 techniki polan\u0105 g\u0119stym sosem u\u015Bmiechu i energii. Odczarowuj\u0119 taniec i udowadniam \u017Ce jest dla ka\u017Cdego!:) przyjd\u017A, poczuj, przekonaj si\u0119 :)",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/91d5aa1b-2f29-484e-badc-6d254a49f18e.jpg",
+        styles: [
+          "Bachata"
+        ]
+      },
+      {
+        name: "Micha\u0142 Furdyna",
+        bio: "",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/299bee11-c54a-4f39-9bc5-a7e1db0c30cd.JPG",
+        styles: [
+          "Salsa"
+        ]
+      },
+      {
+        name: "Micha\u0142 Kostarz",
+        bio: "",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/7bc258a4-b316-4f03-a2da-f442cb3391bc.jpeg",
+        styles: [
+          "Bachata"
+        ]
+      },
+      {
+        name: "Monika Cichy",
+        bio: "",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/e02fbff7-5e52-4d15-9c8f-a5fde9a6bc7f.JPG",
+        styles: [
+          "Bachata",
+          "Izolacje"
+        ]
+      },
+      {
+        name: "Natalia Gwo\u017Ad\u017A",
+        bio: "Na zaj\u0119ciach \u0142\u0105cz\u0119 technik\u0119, flow i dobr\u0105 energi\u0119. Uczymy bachaty z elementami bachazouka, kt\xF3re pomagaj\u0105 ta\u0144czy\u0107 p\u0142ynniej i bardziej \u015Bwiadomie. Dbam o atmosfer\u0119, rozw\xF3j i komfort w parze \u2014 bo najlepszy progres jest wtedy, gdy taniec naprawd\u0119 sprawia przyjemno\u015B\u0107. A dobry \u201Etap\u201D? Zawsze na miejscu.",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/f5bb0ac2-52e2-471a-b70b-4c0a79d6a469.jpeg",
+        styles: [
+          "Bachata"
+        ]
+      },
+      {
+        name: "Ola Byra",
+        bio: "",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/c1f85c42-9d07-4b4b-b8ac-af9976f1c402.jpg",
+        styles: [
+          "High Heels"
+        ]
+      },
+      {
+        name: "Ola Sok\xF3\u0142",
+        bio: "",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/658aa12f-792e-4d41-a78f-2bcb7c8ef016.JPG",
+        styles: [
+          "Solo"
+        ]
+      },
+      {
+        name: "Otko Bat",
+        bio: "",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/22a8761c-a172-4974-ada3-18b965f13baa.jpeg",
+        styles: [
+          "Bachata"
+        ]
+      },
+      {
+        name: "Patryk Jas",
+        bio: "Bachata + zouk = m\xF3j klimat \u{1F525} Lubi\u0119 p\u0142ynno\u015B\u0107, zabaw\u0119 ruchem i dobr\u0105 energi\u0119 na parkiecie. Na zaj\u0119ciach stawiam na feeling, kontrol\u0119 cia\u0142a i to, \u017Ceby taniec naprawd\u0119 by\u0142 przyjemny dla obu stron. ",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/dc3ffe28-b7be-440b-ba71-dd5b03786487.jpeg",
+        styles: [
+          "Bachata"
+        ]
+      },
+      {
+        name: 'Paulina "Paula" Laskowska',
+        bio: "",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/2d43c4cf-ef55-4176-bb98-6452a75f8c43.jpg",
+        styles: [
+          "Bachata"
+        ]
+      },
+      {
+        name: "Pawe\u0142 K\xF3zka",
+        bio: "",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/9af2e404-ae2c-4e99-a446-de8db2134fb9.png",
+        styles: [
+          "Urban Kiz"
+        ]
+      },
+      {
+        name: "Piotr W\u0119grzynek",
+        bio: "",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/8a3659a9-fe40-4abb-b30e-b006df0e52a6.jpg",
+        styles: [
+          "Bachata"
+        ]
+      },
+      {
+        name: "Sebastian Legawiec",
+        bio: "Kroki to tylko pocz\u0105tek. Najlepsze jest to, co dzieje si\u0119 mi\u0119dzy nimi - energia, emocje i prawdziwe flow. Pasji nie ucz\u0119 - pasj\u0105 zara\u017Cam :)",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/570c862f-d586-4703-994c-4f04e1367487.jpg",
+        styles: [
+          "Bachata"
+        ]
+      },
+      {
+        name: 'Wiktoria "Vika" Lassak',
+        bio: "",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/12dd75cd-7958-4360-aca8-9dbc60bed561.png",
+        styles: [
+          "Bachata"
+        ]
+      },
+      {
+        name: "Amelia",
+        bio: "",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/17b30a63-a907-4baa-b67d-fadecab96eb0.jpeg",
+        styles: []
+      },
+      {
+        name: "Gosia",
+        bio: "",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/e38ea0a6-7ccb-452e-9f61-5318b90aab83.jpeg",
+        styles: []
+      },
+      {
+        name: "Natalia",
+        bio: "",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/cfd3e371-3ca3-4bcd-9850-7058e4f76bf5.jpg",
+        styles: []
+      },
+      {
+        name: "Weronika",
+        bio: "",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/44bd4cba-3631-4ca4-8cad-9b51f12ec857.JPG",
+        styles: []
+      },
+      {
+        name: "Zosia",
+        bio: "",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/c55d6c7d-1585-4a04-9868-95fef23d94e1.jpeg",
+        styles: []
+      },
+      {
+        name: "Zuzia",
+        bio: "",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/62277e91-9bc7-41ba-a3f1-1f5d2b7c9c3b.jpeg",
+        styles: []
+      },
+      {
+        name: "Zosia L.",
+        bio: "",
+        photo: "https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/instructor-photos/46b27913-9fcd-4df5-a581-3b0787c179aa.PNG",
+        styles: []
+      }
+    ]
+  };
+
+  // src/instructors.ts
+  function normalizedName(name) {
+    return name.normalize("NFC").replace(/[„”“]/g, '"').replace(/\s+/g, " ").trim();
+  }
+  function profileMap(employees = []) {
+    const map = new Map(instructors_default.profiles.map((p) => [normalizedName(p.name), { ...p }]));
+    if (Array.isArray(employees)) for (const e of employees) {
+      if (!e || typeof e.name !== "string") continue;
+      const p = map.get(normalizedName(e.name));
+      if (p && (typeof e.bio === "string" || e.bio === null)) p.bio = e.bio ?? "";
+    }
+    return map;
+  }
+  function startProfiles(employees = []) {
+    const profiles = profileMap(employees), signatures = /* @__PURE__ */ new WeakMap();
+    const style = document.createElement("style");
+    style.textContent = `.ft-person{display:inline;padding:4px 0;min-height:32px;font:inherit;color:inherit;background:none;border:0;border-bottom:1px dotted currentColor;cursor:pointer;text-align:inherit}.ft-person:focus-visible{outline:2px solid #a855f7;outline-offset:3px}[data-ft-profile]{position:fixed;z-index:2147483647;width:340px;max-width:calc(100vw - 24px);max-height:min(480px,75vh);overflow:auto;box-sizing:border-box;padding:18px;border:1px solid #b87df5;border-radius:16px;background:#1c1928;color:#faf7ff;box-shadow:0 12px 40px #0006;font:14px/1.5 system-ui}[data-ft-profile] h2{margin:0 30px 12px 0;font-size:18px;color:inherit}[data-ft-profile] img{width:88px;height:88px;object-fit:cover;border-radius:50%;float:left;margin:0 14px 8px 0}[data-ft-profile] p{margin:8px 0;white-space:pre-line}[data-ft-profile] a{color:#dfbaff;text-decoration:underline}[data-ft-profile] button{position:absolute;right:8px;top:6px;min-width:36px;min-height:36px;color:inherit;background:transparent;border:0;font:24px system-ui;cursor:pointer}[data-ft-profile] footer{clear:both;padding-top:10px;font-size:12px}@media(pointer:coarse){.ft-person{min-height:44px}[data-ft-profile]{width:calc(100vw - 24px);max-height:70vh}}`;
+    document.head.append(style);
+    let restoring = false;
+    let panel, anchor, timer;
+    const cancel = () => {
+      clearTimeout(timer);
+    };
+    const close = (focus = false) => {
+      cancel();
+      panel?.remove();
+      panel = void 0;
+      anchor?.setAttribute("aria-expanded", "false");
+      const previous = anchor;
+      anchor = void 0;
+      if (focus) {
+        restoring = true;
+        previous?.focus();
+        restoring = false;
+      }
+    };
+    const scheduleClose = () => {
+      cancel();
+      timer = setTimeout(() => {
+        if (!panel?.contains(document.activeElement)) close();
+      }, 200);
+    };
+    function open(button, profile) {
+      cancel();
+      if (anchor === button && panel) return;
+      close();
+      anchor = button;
+      button.setAttribute("aria-expanded", "true");
+      panel = document.createElement("aside");
+      panel.dataset.ftProfile = "";
+      panel.id = "ft-instructor-profile";
+      panel.setAttribute("role", "dialog");
+      panel.setAttribute("aria-labelledby", "ft-profile-heading");
+      const title = document.createElement("h2");
+      title.id = "ft-profile-heading";
+      title.textContent = profile.name;
+      const image = document.createElement("img");
+      image.src = profile.photo;
+      image.alt = profile.name;
+      image.referrerPolicy = "no-referrer";
+      image.onerror = () => image.remove();
+      const styles = document.createElement("p");
+      styles.textContent = profile.styles.join(" \xB7 ");
+      const bio = document.createElement("p");
+      bio.textContent = profile.bio || "Opis instruktora nie jest jeszcze dost\u0119pny na stronie szko\u0142y.";
+      const footer = document.createElement("footer"), link = document.createElement("a");
+      link.href = instructors_default.source;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Poznaj nas \u2014 Forum Ta\u0144ca";
+      footer.append(link);
+      const dismiss = document.createElement("button");
+      dismiss.type = "button";
+      dismiss.textContent = "\xD7";
+      dismiss.setAttribute("aria-label", "Zamknij profil");
+      dismiss.onclick = () => close(true);
+      panel.append(dismiss, title, image, styles, bio, footer);
+      panel.onpointerenter = cancel;
+      panel.onpointerleave = scheduleClose;
+      panel.addEventListener("focusin", cancel);
+      panel.addEventListener("focusout", scheduleClose);
+      document.body.append(panel);
+      position();
+    }
+    function position() {
+      if (!anchor || !panel) return;
+      const box = anchor.getBoundingClientRect(), width = panel.getBoundingClientRect().width, height = panel.getBoundingClientRect().height;
+      panel.style.left = `${Math.max(12, Math.min(box.left, innerWidth - width - 12))}px`;
+      panel.style.top = `${Math.max(12, Math.min(box.bottom + 8, innerHeight - height - 12))}px`;
+    }
+    function scan() {
+      if (anchor && !anchor.isConnected) close();
+      for (const h of document.querySelectorAll("h3")) {
+        const card = h.closest("div.h-full.rounded-xl.overflow-hidden");
+        if (!card) continue;
+        const span = h.parentElement?.querySelector("svg.lucide-users")?.parentElement?.querySelector("span");
+        if (!span) continue;
+        const text = span.textContent ?? "";
+        if (signatures.get(span) === text) continue;
+        signatures.set(span, text);
+        const parts = text.split(/(\s+&\s+)/);
+        if (!parts.some((part) => profiles.has(normalizedName(part)))) continue;
+        const nodes = parts.map((part) => {
+          const profile = profiles.get(normalizedName(part));
+          if (!profile) return document.createTextNode(part);
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "ft-person";
+          button.textContent = part;
+          button.setAttribute("aria-label", `Poznaj instruktora: ${profile.name}`);
+          button.setAttribute("aria-haspopup", "dialog");
+          button.setAttribute("aria-expanded", "false");
+          button.setAttribute("aria-controls", "ft-instructor-profile");
+          button.onpointerenter = (e) => {
+            if (e.pointerType === "mouse") open(button, profile);
+          };
+          button.onpointerleave = scheduleClose;
+          button.onfocus = () => {
+            if (!restoring) open(button, profile);
+          };
+          button.onblur = scheduleClose;
+          button.onclick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            open(button, profile);
+          };
+          return button;
+        });
+        span.replaceChildren(...nodes);
+      }
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && panel) {
+        e.preventDefault();
+        close(true);
+      }
+    });
+    document.addEventListener("pointerdown", (e) => {
+      if (panel && e.target instanceof Node && !panel.contains(e.target) && !anchor?.contains(e.target)) close();
+    });
+    window.addEventListener("resize", position);
+    document.addEventListener("scroll", position, { passive: true, capture: true });
+    let pending = false;
+    const observer = new MutationObserver((records) => {
+      if (records.every((r) => r.target instanceof Element && r.target.closest("[data-ft-profile]"))) return;
+      if (!pending) {
+        pending = true;
+        requestAnimationFrame(() => {
+          pending = false;
+          scan();
+        });
+      }
+    });
+    observer.observe(document.body, { subtree: true, childList: true, characterData: true });
+    scan();
+    return observer;
+  }
+
   // src/index.ts
   async function main() {
     let data = [];
+    let employees = [];
     try {
       const response = await fetch("https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/rag-data/rag.json", { signal: AbortSignal.timeout(6e3) });
       if (response.ok) {
         const json = await response.json();
+        if (json && typeof json === "object" && "employees" in json) employees = json.employees;
         if (json && typeof json === "object" && "classes" in json && Array.isArray(json.classes)) data = json.classes.filter((c) => !!c && typeof c.name === "string" && typeof c.start_time === "string" && typeof c.day_of_week === "string");
       }
     } catch {
     }
     start(data);
+    startProfiles(employees);
   }
   void main();
 })();
