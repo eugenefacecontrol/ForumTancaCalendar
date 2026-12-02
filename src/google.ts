@@ -1,2 +1,2 @@
-import {description,instants,stamp,ZONE,type CalendarEvent} from './event.ts';
-export function googleUrl(e:CalendarEvent):string {const [start,end]=instants(e);return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:e.title,dates:`${stamp(start)}/${stamp(end)}`,ctz:ZONE,details:description(e),location:[e.address,e.room&&`Sala ${e.room}`].filter(Boolean).join(', ')});}
+import {calendarTitle,description,instants,stamp,ZONE,type CalendarEvent} from './event.ts';
+export function googleUrl(e:CalendarEvent):string {const [start,end]=instants(e);return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:calendarTitle(e),dates:`${stamp(start)}/${stamp(end)}`,ctz:ZONE,details:description(e),location:[e.address,e.room&&`Sala ${e.room}`].filter(Boolean).join(', ')});}

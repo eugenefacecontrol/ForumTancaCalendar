@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Forum Tańca Calendar
 // @namespace    forumtanca-calendar
-// @version      0.2.2
+// @version      0.2.3
 // @description  Dodaj zajęcia Forum Tańca do Apple Calendar lub Google Calendar.
 // @match        https://forumtanca.pl/*
 // @match        https://www.forumtanca.pl/*
@@ -15,6 +15,10 @@
   // src/event.ts
   var ZONE = "Europe/Warsaw";
   var address = "ul. Marii Konopnickiej 29, 30-302 Krak\xF3w, Polska";
+  function calendarTitle(e) {
+    const firstName = e.instructor?.split("&")[0].trim().split(/\s+/)[0];
+    return firstName ? `${e.title} \u2014 ${firstName}` : e.title;
+  }
   function description(e) {
     return [e.notes, e.instructor && `Instruktor: ${e.instructor}`, e.room && `Sala: ${e.room}`, e.level && `Poziom: ${e.level}`, e.source].filter(Boolean).join("\n");
   }
@@ -81,13 +85,13 @@
     const [start2, end] = instants(e);
     let hash = 2166136261;
     for (const c of [e.title, e.date, e.start, e.room, e.instructor].join("|")) hash = Math.imul(hash ^ c.charCodeAt(0), 16777619);
-    return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Forum Tanca Calendar//PL", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-TIMEZONE:Europe/Warsaw", "BEGIN:VEVENT", `UID:${(hash >>> 0).toString(16)}-${stamp(start2)}@forumtanca-calendar`, `DTSTAMP:${stamp(now)}`, `DTSTART:${stamp(start2)}`, `DTEND:${stamp(end)}`, `SUMMARY:${escapeText(e.title)}`, `DESCRIPTION:${escapeText(description(e))}`, `LOCATION:${escapeText([e.address, e.room && `Sala ${e.room}`].filter(Boolean).join(", "))}`, `URL:${e.source}`, "END:VEVENT", "END:VCALENDAR"].map(fold).join("\r\n") + "\r\n";
+    return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Forum Tanca Calendar//PL", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-TIMEZONE:Europe/Warsaw", "BEGIN:VEVENT", `UID:${(hash >>> 0).toString(16)}-${stamp(start2)}@forumtanca-calendar`, `DTSTAMP:${stamp(now)}`, `DTSTART:${stamp(start2)}`, `DTEND:${stamp(end)}`, `SUMMARY:${escapeText(calendarTitle(e))}`, `DESCRIPTION:${escapeText(description(e))}`, `LOCATION:${escapeText([e.address, e.room && `Sala ${e.room}`].filter(Boolean).join(", "))}`, `URL:${e.source}`, "END:VEVENT", "END:VCALENDAR"].map(fold).join("\r\n") + "\r\n";
   }
 
   // src/google.ts
   function googleUrl(e) {
     const [start2, end] = instants(e);
-    return "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: e.title, dates: `${stamp(start2)}/${stamp(end)}`, ctz: ZONE, details: description(e), location: [e.address, e.room && `Sala ${e.room}`].filter(Boolean).join(", ") });
+    return "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: calendarTitle(e), dates: `${stamp(start2)}/${stamp(end)}`, ctz: ZONE, details: description(e), location: [e.address, e.room && `Sala ${e.room}`].filter(Boolean).join(", ") });
   }
 
   // src/platform.ts

@@ -1,6 +1,7 @@
 export const ZONE='Europe/Warsaw';
 export interface CalendarEvent { title:string; date:string; start:string; end:string; instructor?:string; room?:string; level?:string; notes?:string; address:string; source:string; }
 export const address='ul. Marii Konopnickiej 29, 30-302 Kraków, Polska';
+export function calendarTitle(e:CalendarEvent):string {const firstName=e.instructor?.split('&')[0].trim().split(/\s+/)[0];return firstName?`${e.title} — ${firstName}`:e.title;}
 export function description(e:CalendarEvent):string{return [e.notes,e.instructor&&`Instruktor: ${e.instructor}`,e.room&&`Sala: ${e.room}`,e.level&&`Poziom: ${e.level}`,e.source].filter(Boolean).join('\n');}
 export function shiftDate(date:string,days:number):string {const d=new Date(`${date}T12:00:00Z`);d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10);}
 // Enumerate possible offsets, then round-trip through IANA data. Reject DST gaps and folds.
