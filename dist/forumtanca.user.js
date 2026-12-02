@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Forum Tańca Calendar
 // @namespace    forumtanca-calendar
-// @version      0.2.1
+// @version      0.2.2
 // @description  Dodaj zajęcia Forum Tańca do Apple Calendar lub Google Calendar.
 // @match        https://forumtanca.pl/*
 // @match        https://www.forumtanca.pl/*
@@ -114,9 +114,9 @@
   }
 
   // src/ui.ts
-  function nextDate(weekday, today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Warsaw" }).format(/* @__PURE__ */ new Date())) {
+  function dateInCurrentWeek(weekday, today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Warsaw" }).format(/* @__PURE__ */ new Date())) {
     const current = ((/* @__PURE__ */ new Date(`${today}T12:00:00Z`)).getUTCDay() + 6) % 7;
-    return shiftDate(today, (weekday - current + 7) % 7);
+    return shiftDate(today, weekday - current);
   }
   function show(lesson) {
     document.querySelector("[data-ft-dialog]")?.remove();
@@ -129,15 +129,27 @@
     const date = document.createElement("input");
     date.type = "date";
     date.required = true;
-    date.value = nextDate(lesson.weekday);
+    date.value = dateInCurrentWeek(lesson.weekday);
     label.append(date);
+    const datePreview = document.createElement("p");
+    datePreview.dataset.ftDate = "";
+    const updateDate = () => {
+      datePreview.textContent = date.value ? new Intl.DateTimeFormat("pl-PL", { timeZone: "Europe/Warsaw", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(/* @__PURE__ */ new Date(`${date.value}T12:00:00Z`)) : "Wybierz dat\u0119";
+    };
+    date.oninput = updateDate;
+    updateDate();
+    const options = document.createElement("details"), summary = document.createElement("summary");
+    summary.textContent = "Zmie\u0144 dat\u0119";
+    const weeks = document.createElement("div");
+    weeks.className = "ft-actions";
+    options.append(summary, label, weeks);
     const note = document.createElement("p");
-    note.textContent = "Grafik tygodniowy nie potwierdza zaj\u0119\u0107 w wybranym terminie. Sprawd\u017A odwo\u0142ania, \u015Bwi\u0119ta i daty cyklu na stronie szko\u0142y.";
+    note.textContent = "Data na podstawie dnia tygodnia (Europe/Warsaw).";
     const status = document.createElement("p");
     status.setAttribute("role", "status");
     const buttons = document.createElement("div");
     buttons.className = "ft-actions";
-    function action(text, fn) {
+    function action(text, fn, target = buttons) {
       const b = document.createElement("button");
       b.type = "button";
       b.textContent = text;
@@ -149,19 +161,20 @@
           status.textContent = e instanceof Error ? e.message : "Nie uda\u0142o si\u0119 otworzy\u0107 kalendarza. Pobierz ICS lub wybierz Google Calendar.";
         }
       };
-      buttons.append(b);
+      target.append(b);
     }
     function event() {
-      if (!date.value || ((/* @__PURE__ */ new Date(`${date.value}T12:00:00Z`)).getUTCDay() + 6) % 7 !== lesson.weekday) throw new Error("Wybierz dat\u0119 zgodn\u0105 z dniem tygodnia zaj\u0119\u0107.");
-      if (lesson.startDate && date.value < lesson.startDate) throw new Error(`Zaj\u0119cia zaczynaj\u0105 si\u0119 ${lesson.startDate}.`);
+      if (!date.value) throw new Error("Wybierz dat\u0119.");
       return { ...lesson.event, date: date.value };
     }
     action("\u2190 Poprzedni tydzie\u0144", () => {
       date.value = shiftDate(date.value, -7);
-    });
+      updateDate();
+    }, weeks);
     action("Nast\u0119pny tydzie\u0144 \u2192", () => {
       date.value = shiftDate(date.value, 7);
-    });
+      updateDate();
+    }, weeks);
     action("Add to Apple Calendar (.ics)", async () => {
       const result = await apple(calendarFile(ics(event())));
       status.textContent = result === "shared" ? "Plik przekazany. Potwierd\u017A import w aplikacji kalendarza." : "Pobrano ICS. Otw\xF3rz plik w Apple Calendar; je\u015Bli Safari go nie otwiera, u\u017Cyj Google Calendar lub przenie\u015B plik na Maca.";
@@ -181,7 +194,7 @@
       dialog.close();
       dialog.remove();
     });
-    dialog.append(heading, label, note, buttons, status);
+    dialog.append(heading, datePreview, buttons, options, note, status);
     document.body.append(dialog);
     dialog.showModal();
     dialog.addEventListener("close", () => dialog.remove(), { once: true });
@@ -190,7 +203,7 @@
     if (!document.getElementById("ft-calendar-style")) {
       const style = document.createElement("style");
       style.id = "ft-calendar-style";
-      style.textContent = `.ft-calendar{display:block;position:relative;z-index:30;margin:6px;max-width:calc(100% - 12px);padding:10px 8px;min-height:44px;border:1px solid currentColor;border-radius:8px;font:inherit;font-size:12px;color:inherit;background:transparent;cursor:pointer}.ft-calendar:focus-visible,[data-ft-dialog] button:focus-visible{outline:3px solid #a855f7}[data-ft-dialog]{border:1px solid #a855f7;border-radius:14px;padding:20px;max-width:min(460px,calc(100vw - 24px));max-height:85vh;overflow:auto;background:#fff;color:#222;font:16px system-ui}[data-ft-dialog]::backdrop{background:#0008}[data-ft-dialog] h2{font-size:20px;margin-bottom:16px}[data-ft-dialog] p{font-size:14px;margin:12px 0}[data-ft-dialog] input{display:block;padding:10px;border:1px solid #888}.ft-actions{display:flex;flex-wrap:wrap;gap:8px}.ft-actions button{min-height:44px;padding:10px;border:1px solid #aaa;border-radius:8px;background:#f4efff;color:#222;cursor:pointer}`;
+      style.textContent = `.ft-calendar{display:block;position:relative;z-index:30;margin:6px;max-width:calc(100% - 12px);padding:10px 8px;min-height:44px;border:1px solid currentColor;border-radius:8px;font:inherit;font-size:12px;color:inherit;background:transparent;cursor:pointer}.ft-calendar:focus-visible,[data-ft-dialog] button:focus-visible{outline:3px solid #a855f7}[data-ft-dialog]{border:1px solid #a855f7;border-radius:14px;padding:20px;max-width:min(460px,calc(100vw - 24px));max-height:85vh;overflow:auto;background:#fff;color:#222;font:16px system-ui}[data-ft-dialog]::backdrop{background:#0008}[data-ft-dialog] h2{font-size:20px;margin-bottom:16px}[data-ft-dialog] p{font-size:14px;margin:12px 0}[data-ft-dialog] summary{cursor:pointer;min-height:44px;padding:12px 0}[data-ft-dialog] details{margin-top:12px}[data-ft-dialog] [data-ft-date]{font-weight:600;font-size:16px}[data-ft-dialog] input{display:block;padding:10px;border:1px solid #888}.ft-actions{display:flex;flex-wrap:wrap;gap:8px}.ft-actions button{min-height:44px;padding:10px;border:1px solid #aaa;border-radius:8px;background:#f4efff;color:#222;cursor:pointer}`;
       document.head.append(style);
     }
     const lessons = /* @__PURE__ */ new WeakMap();
