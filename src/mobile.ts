@@ -1,3 +1,4 @@
+import {buttonContent} from './icons.ts';
 import {days} from './parser.ts';
 
 // Annotate existing React nodes rather than moving or cloning them: native actions keep working.
@@ -19,7 +20,11 @@ export function startMobile():MutationObserver {
  [data-ft-day] > span{font-size:0!important}
  [data-ft-day]::after{content:attr(data-ft-day);position:relative;z-index:1;font-size:13px;font-weight:700}
  .ft-mobile-tools{display:flex;gap:8px;width:100%}
- .ft-mobile-tools button{flex:1;min-height:44px;border:1px solid hsl(var(--border));border-radius:8px;background:hsl(var(--muted));color:hsl(var(--foreground));font:600 13px system-ui;padding:8px}
+ .ft-mobile-tools button{flex:1;min-height:44px;border:1px solid hsl(var(--border));display:flex;align-items:center;justify-content:center;gap:7px;border-radius:999px;background:#f8f3fc;color:#69447d;font:700 12px Montserrat,system-ui;padding:8px 12px;border-color:#e8dcef}
+ .ft-mobile-tools button svg{width:16px;height:16px;flex-shrink:0}
+ .ft-mobile-tools button[aria-expanded=true]{background:linear-gradient(110deg,#592082,#872771);border-color:transparent;color:white}
+ [data-ft-day]{border-radius:999px!important}
+ [data-ft-day].bg-card{background:linear-gradient(135deg,#632697,#93266c)!important;color:white!important;box-shadow:0 3px 10px #7225b52b!important}
  .ft-mobile-tools button:focus-visible{outline:3px solid #a855f7}
  [data-ft-filters]{display:none!important;overflow:visible!important;flex-wrap:wrap;gap:8px!important;padding-bottom:0!important}
  [data-ft-filters-open] [data-ft-filters]{display:flex!important}
@@ -38,7 +43,7 @@ export function startMobile():MutationObserver {
  [data-ft-mode="list"] [data-ft-slot] .overflow-hidden:has(.absolute.bottom-2.right-2) > .ft-calendar{margin-bottom:64px}
  [data-ft-mobile] ~ footer{overflow-wrap:anywhere}
  body:has([data-ft-mobile]) #ai-chat-popup{display:none!important}
- [data-ft-dialog]{width:calc(100vw - 24px);max-height:calc(100dvh - 24px)!important;padding:16px!important}
+ [data-ft-dialog]{width:calc(100vw - 24px);max-height:calc(100dvh - 24px)!important;padding:20px!important}
  [data-ft-dialog] .ft-actions{display:grid;grid-template-columns:1fr}
  [data-ft-dialog] .ft-actions button{width:100%;font-size:14px}
 }
@@ -56,8 +61,8 @@ export function startMobile():MutationObserver {
  if(filters){filters.dataset.ftFilters='';filters.id='ft-mobile-filter-panel';}
  if(!container.querySelector('.ft-mobile-tools')){
  const tools=document.createElement('div');tools.className='ft-mobile-tools';
- const filterButton=document.createElement('button');filterButton.type='button';filterButton.textContent='Filtry';filterButton.setAttribute('aria-expanded',String(filtersOpen));filterButton.setAttribute('aria-controls','ft-mobile-filter-panel');filterButton.onclick=()=>{filtersOpen=!filtersOpen;sticky.toggleAttribute('data-ft-filters-open',filtersOpen);filterButton.setAttribute('aria-expanded',String(filtersOpen));};
- const viewButton=document.createElement('button');viewButton.type='button';viewButton.textContent=mode==='list'?'Oryginalna siatka':'Lista zajęć';viewButton.onclick=()=>{mode=mode==='list'?'grid':'list';main.dataset.ftMode=mode;viewButton.textContent=mode==='list'?'Oryginalna siatka':'Lista zajęć';};
+ const filterButton=document.createElement('button');filterButton.type='button';buttonContent(filterButton,'Filtry','filter');filterButton.setAttribute('aria-expanded',String(filtersOpen));filterButton.setAttribute('aria-controls','ft-mobile-filter-panel');filterButton.onclick=()=>{filtersOpen=!filtersOpen;sticky.toggleAttribute('data-ft-filters-open',filtersOpen);filterButton.setAttribute('aria-expanded',String(filtersOpen));};
+ const viewButton=document.createElement('button');viewButton.type='button';buttonContent(viewButton,mode==='list'?'Oryginalna siatka':'Lista zajęć',mode==='list'?'grid':'list');viewButton.onclick=()=>{mode=mode==='list'?'grid':'list';main.dataset.ftMode=mode;buttonContent(viewButton,mode==='list'?'Oryginalna siatka':'Lista zajęć',mode==='list'?'grid':'list');};
  tools.append(filterButton,viewButton);container.insertBefore(tools,filters??null);
  }
  sticky.toggleAttribute('data-ft-filters-open',filtersOpen);

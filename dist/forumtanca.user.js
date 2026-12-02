@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Forum Tańca Calendar
 // @namespace    forumtanca-calendar
-// @version      0.3.0
+// @version      0.3.1
 // @description  Dodaj zajęcia Forum Tańca do Apple Calendar lub Google Calendar.
 // @match        https://forumtanca.pl/*
 // @match        https://www.forumtanca.pl/*
@@ -117,6 +117,83 @@
     return "downloaded";
   }
 
+  // src/icons.ts
+  var paths = { calendar: ["M8 2v4m8-4v4M3 10h18", "M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z", "M8 14h2m4 0h2m-8 4h2"], download: ["M12 3v12m-5-5 5 5 5-5", "M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"], chevron: ["m9 5 7 7-7 7"], left: ["m14 6-6 6 6 6", "M8 12h13"], right: ["m10 6 6 6-6 6", "M3 12h13"], close: ["m6 6 12 12M6 18 18 6"], filter: ["M4 6h16M7 12h10M10 18h4"], grid: ["M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"], list: ["M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"] };
+  function icon(name) {
+    const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "20");
+    svg.setAttribute("height", "20");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.8");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    for (const d of paths[name]) {
+      const path = document.createElementNS(ns, "path");
+      path.setAttribute("d", d);
+      svg.append(path);
+    }
+    return svg;
+  }
+  function buttonContent(button, text, name) {
+    const label = document.createElement("span");
+    label.textContent = text;
+    button.replaceChildren(icon(name), label);
+  }
+
+  // src/ui-style.ts
+  var calendarStyle = `
+.ft-calendar,[data-ft-dialog]{--ft-violet:#7225b5;--ft-pink:#c12880;--ft-ink:#261b36;--ft-soft:#f6f1fb;--ft-line:#e9dfef;font-family:Montserrat,"Open Sans",system-ui,sans-serif}
+.ft-calendar{display:flex;align-items:center;justify-content:center;gap:8px;position:relative;z-index:30;margin:8px;max-width:calc(100% - 16px);min-height:44px;padding:11px 16px;border:0;border-radius:999px;font-size:12px;line-height:1.35;font-weight:700;color:white;background:linear-gradient(110deg,#301747,#622b83);box-shadow:0 3px 10px #51217c20;cursor:pointer;transition:background .18s,box-shadow .18s,transform .18s}
+.ft-calendar svg{flex-shrink:0;width:17px;height:17px;color:#edc8ff}
+.ft-calendar:hover{background:linear-gradient(110deg,#642699,#942564);box-shadow:0 5px 16px #7225b530}
+.ft-calendar:active{transform:scale(.98)}
+.ft-calendar:focus-visible,[data-ft-dialog] button:focus-visible,[data-ft-dialog] summary:focus-visible,[data-ft-dialog] input:focus-visible{outline:3px solid #9a55ce;outline-offset:3px}
+[data-ft-dialog]{box-sizing:border-box;width:min(440px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:90vh;max-height:calc(100dvh - 24px);margin:auto;padding:26px;border:1px solid #eee5f4;border-radius:26px;overflow:auto;background:linear-gradient(155deg,#fff,#fcfaff);color:var(--ft-ink);box-shadow:0 24px 80px #23133240;font-size:14px;line-height:1.5;color-scheme:light}
+[data-ft-dialog]::backdrop{background:#1b102c85;backdrop-filter:blur(5px)}
+[data-ft-dialog] .ft-dialog-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+[data-ft-dialog] .ft-eyebrow{display:flex;align-items:center;gap:7px;color:var(--ft-violet);font-size:10px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}
+[data-ft-dialog] .ft-eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#ec4899)}
+[data-ft-dialog] .ft-close{display:grid;place-items:center;flex-shrink:0;width:36px;height:36px;border:0;border-radius:50%;background:#f1eaf7;color:#715981;cursor:pointer}
+[data-ft-dialog] .ft-close:hover{background:#e8dcf2}
+[data-ft-dialog] h2{margin:0 0 4px;font-size:22px;line-height:1.25;font-weight:800;letter-spacing:-.4px;color:var(--ft-ink)}
+[data-ft-dialog] .ft-teachers{margin:0 0 18px;font-size:12px;color:#7a6c85}
+[data-ft-dialog] details{margin:18px 0}
+[data-ft-dialog] summary{display:flex;align-items:center;gap:12px;min-height:68px;padding:12px 14px;list-style:none;border:1px solid var(--ft-line);border-radius:16px;background:var(--ft-soft);cursor:pointer;transition:border-color .18s,background .18s}
+[data-ft-dialog] summary::-webkit-details-marker{display:none}
+[data-ft-dialog] summary::marker{content:''}
+[data-ft-dialog] summary:hover{border-color:#c3a0dc;background:#f1e8f9}
+[data-ft-dialog] .ft-date-icon{display:grid;place-items:center;flex-shrink:0;width:36px;height:36px;border-radius:11px;background:#fff;color:var(--ft-violet);box-shadow:0 2px 6px #54216e09}
+[data-ft-dialog] .ft-date-text{flex:1;min-width:0}
+[data-ft-dialog] [data-ft-date]{margin:0;font-size:13px;font-weight:700;color:var(--ft-ink);overflow-wrap:anywhere}
+[data-ft-dialog] .ft-date-change{display:block;margin-top:3px;font-size:11px;font-weight:600;color:var(--ft-violet)}
+[data-ft-dialog] .ft-date-chevron{width:16px;height:16px;flex-shrink:0;color:#9c80af;transition:transform .18s}
+[data-ft-dialog] details[open] .ft-date-chevron{transform:rotate(90deg)}
+[data-ft-dialog] .ft-date-fields{padding:14px 2px 0}
+[data-ft-dialog] label{display:block;font-size:11px;font-weight:600;color:#7a6c85}
+[data-ft-dialog] input[type=date]{display:block;box-sizing:border-box;appearance:none;-webkit-appearance:none;width:100%;min-width:0;min-height:48px;margin:6px 0 10px;padding:11px 14px;border:1px solid #dfcfe9;border-radius:12px;background:white;color:var(--ft-ink);font:600 16px "Open Sans",system-ui;text-align:left}
+[data-ft-dialog] input::-webkit-date-and-time-value{text-align:left}
+[data-ft-dialog] input::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.65}
+[data-ft-dialog] .ft-week-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+[data-ft-dialog] .ft-week-actions button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:9px 6px;border:1px solid var(--ft-line);border-radius:12px;background:#fff;color:#715483;font:600 11px "Open Sans",system-ui;cursor:pointer}
+[data-ft-dialog] .ft-week-actions svg{width:14px;height:14px;flex-shrink:0}
+[data-ft-dialog] .ft-actions{display:grid;grid-template-columns:1fr;gap:9px}
+[data-ft-dialog] .ft-actions button{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:12px 16px;border:1px solid var(--ft-line);border-radius:16px;background:#fff;color:var(--ft-ink);font:600 13px/1.35 Montserrat,"Open Sans",system-ui;text-align:left;cursor:pointer;box-shadow:0 2px 5px #36174d04;transition:background .18s,border-color .18s,transform .18s}
+[data-ft-dialog] .ft-actions button svg{flex-shrink:0;width:21px;height:21px;color:var(--ft-violet)}
+[data-ft-dialog] .ft-actions button:hover{border-color:#cba6e3;background:#faf5fe}
+[data-ft-dialog] .ft-actions button:active{transform:scale(.99)}
+[data-ft-dialog] .ft-actions .ft-action-primary{background:linear-gradient(110deg,#592082,#872771);border-color:transparent;color:#fff;box-shadow:0 5px 16px #6c258529}
+[data-ft-dialog] .ft-actions .ft-action-primary svg{color:#f3d9ff}
+[data-ft-dialog] .ft-actions .ft-action-primary:hover{background:linear-gradient(110deg,#6e2b9d,#a22c83);border-color:transparent}
+[data-ft-dialog] .ft-note{margin:16px 0 0;color:#93839d;font:11px/1.5 "Open Sans",system-ui;text-align:center}
+[data-ft-dialog] [role=status]{margin:12px 0 0;color:#745188;font-size:12px;line-height:1.5}
+[data-ft-dialog] [role=status]:empty{display:none}
+@media(prefers-reduced-motion:reduce){.ft-calendar,[data-ft-dialog] *{transition:none!important}}
+`;
+
   // src/ui.ts
   function dateInCurrentWeek(weekday, today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Warsaw" }).format(/* @__PURE__ */ new Date())) {
     const current = ((/* @__PURE__ */ new Date(`${today}T12:00:00Z`)).getUTCDay() + 6) % 7;
@@ -126,8 +203,28 @@
     document.querySelector("[data-ft-dialog]")?.remove();
     const dialog = document.createElement("dialog");
     dialog.dataset.ftDialog = "";
+    dialog.setAttribute("aria-labelledby", "ft-calendar-heading");
     const heading = document.createElement("h2");
+    heading.id = "ft-calendar-heading";
     heading.textContent = lesson.event.title;
+    const top = document.createElement("div");
+    top.className = "ft-dialog-top";
+    const brand = document.createElement("span");
+    brand.className = "ft-eyebrow";
+    brand.textContent = "Forum Ta\u0144ca \xB7 Kalendarz";
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "ft-close";
+    close.setAttribute("aria-label", "Zamknij");
+    close.append(icon("close"));
+    close.onclick = () => {
+      dialog.close();
+      dialog.remove();
+    };
+    top.append(brand, close);
+    const teachers = document.createElement("p");
+    teachers.className = "ft-teachers";
+    teachers.textContent = lesson.event.instructor ?? "";
     const label = document.createElement("label");
     label.textContent = "Data zaj\u0119\u0107 (Europe/Warsaw) ";
     const date = document.createElement("input");
@@ -135,7 +232,7 @@
     date.required = true;
     date.value = dateInCurrentWeek(lesson.weekday);
     label.append(date);
-    const datePreview = document.createElement("p");
+    const datePreview = document.createElement("span");
     datePreview.dataset.ftDate = "";
     const updateDate = () => {
       datePreview.textContent = date.value ? new Intl.DateTimeFormat("pl-PL", { timeZone: "Europe/Warsaw", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(/* @__PURE__ */ new Date(`${date.value}T12:00:00Z`)) : "Wybierz dat\u0119";
@@ -143,20 +240,35 @@
     date.oninput = updateDate;
     updateDate();
     const options = document.createElement("details"), summary = document.createElement("summary");
-    summary.textContent = "Zmie\u0144 dat\u0119";
+    const dateIcon = document.createElement("span");
+    dateIcon.className = "ft-date-icon";
+    dateIcon.append(icon("calendar"));
+    const dateText = document.createElement("span");
+    dateText.className = "ft-date-text";
+    const change = document.createElement("span");
+    change.className = "ft-date-change";
+    change.textContent = "Zmie\u0144 dat\u0119";
+    dateText.append(datePreview, change);
+    const chevron = icon("chevron");
+    chevron.classList.add("ft-date-chevron");
+    summary.append(dateIcon, dateText, chevron);
     const weeks = document.createElement("div");
-    weeks.className = "ft-actions";
-    options.append(summary, label, weeks);
+    weeks.className = "ft-week-actions";
+    const fields = document.createElement("div");
+    fields.className = "ft-date-fields";
+    fields.append(label, weeks);
+    options.append(summary, fields);
     const note = document.createElement("p");
+    note.className = "ft-note";
     note.textContent = "Data na podstawie dnia tygodnia (Europe/Warsaw).";
     const status = document.createElement("p");
     status.setAttribute("role", "status");
     const buttons = document.createElement("div");
     buttons.className = "ft-actions";
-    function action(text, fn, target = buttons) {
+    function action(text, fn, target = buttons, name = "calendar") {
       const b = document.createElement("button");
       b.type = "button";
-      b.textContent = text;
+      buttonContent(b, text, name);
       b.onclick = async () => {
         try {
           await fn();
@@ -166,23 +278,25 @@
         }
       };
       target.append(b);
+      return b;
     }
     function event() {
       if (!date.value) throw new Error("Wybierz dat\u0119.");
       return { ...lesson.event, date: date.value };
     }
-    action("\u2190 Poprzedni tydzie\u0144", () => {
+    action("Poprzedni tydzie\u0144", () => {
       date.value = shiftDate(date.value, -7);
       updateDate();
-    }, weeks);
-    action("Nast\u0119pny tydzie\u0144 \u2192", () => {
+    }, weeks, "left");
+    action("Nast\u0119pny tydzie\u0144", () => {
       date.value = shiftDate(date.value, 7);
       updateDate();
-    }, weeks);
-    action("Add to Apple Calendar (.ics)", async () => {
+    }, weeks, "right");
+    const appleButton = action("Add to Apple Calendar (.ics)", async () => {
       const result = await apple(calendarFile(ics(event())));
       status.textContent = result === "shared" ? "Plik przekazany. Potwierd\u017A import w aplikacji kalendarza." : "Pobrano ICS. Otw\xF3rz plik w Apple Calendar; je\u015Bli Safari go nie otwiera, u\u017Cyj Google Calendar lub przenie\u015B plik na Maca.";
     });
+    appleButton.className = "ft-action-primary";
     action("Add to Google Calendar", () => {
       const a = document.createElement("a");
       a.href = googleUrl(event());
@@ -193,12 +307,8 @@
     action("Download ICS file", () => {
       download(calendarFile(ics(event())));
       status.textContent = "Je\u015Bli plik nie otwiera si\u0119 w iOS, wybierz Google Calendar lub zaimportuj ICS na komputerze.";
-    });
-    action("Zamknij", () => {
-      dialog.close();
-      dialog.remove();
-    });
-    dialog.append(heading, datePreview, buttons, options, note, status);
+    }, buttons, "download");
+    dialog.append(top, heading, teachers, options, buttons, note, status);
     document.body.append(dialog);
     dialog.showModal();
     dialog.addEventListener("close", () => dialog.remove(), { once: true });
@@ -207,7 +317,7 @@
     if (!document.getElementById("ft-calendar-style")) {
       const style = document.createElement("style");
       style.id = "ft-calendar-style";
-      style.textContent = `.ft-calendar{display:block;position:relative;z-index:30;margin:6px;max-width:calc(100% - 12px);padding:10px 8px;min-height:44px;border:1px solid currentColor;border-radius:8px;font:inherit;font-size:12px;color:inherit;background:transparent;cursor:pointer}.ft-calendar:focus-visible,[data-ft-dialog] button:focus-visible{outline:3px solid #a855f7}[data-ft-dialog]{border:1px solid #a855f7;border-radius:14px;padding:20px;max-width:min(460px,calc(100vw - 24px));max-height:85vh;overflow:auto;background:#fff;color:#222;font:16px system-ui}[data-ft-dialog]::backdrop{background:#0008}[data-ft-dialog] h2{font-size:20px;margin-bottom:16px}[data-ft-dialog] p{font-size:14px;margin:12px 0}[data-ft-dialog] summary{cursor:pointer;min-height:44px;padding:12px 0}[data-ft-dialog] details{margin-top:12px}[data-ft-dialog] [data-ft-date]{font-weight:600;font-size:16px}[data-ft-dialog] input{display:block;padding:10px;border:1px solid #888}.ft-actions{display:flex;flex-wrap:wrap;gap:8px}.ft-actions button{min-height:44px;padding:10px;border:1px solid #aaa;border-radius:8px;background:#f4efff;color:#222;cursor:pointer}`;
+      style.textContent = calendarStyle;
       document.head.append(style);
     }
     const lessons = /* @__PURE__ */ new WeakMap();
@@ -221,7 +331,7 @@
         const button = document.createElement("button");
         button.type = "button";
         button.className = "ft-calendar";
-        button.textContent = "\u25A6 Dodaj do kalendarza";
+        buttonContent(button, "Dodaj do kalendarza", "calendar");
         button.onclick = (e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -268,7 +378,11 @@
  [data-ft-day] > span{font-size:0!important}
  [data-ft-day]::after{content:attr(data-ft-day);position:relative;z-index:1;font-size:13px;font-weight:700}
  .ft-mobile-tools{display:flex;gap:8px;width:100%}
- .ft-mobile-tools button{flex:1;min-height:44px;border:1px solid hsl(var(--border));border-radius:8px;background:hsl(var(--muted));color:hsl(var(--foreground));font:600 13px system-ui;padding:8px}
+ .ft-mobile-tools button{flex:1;min-height:44px;border:1px solid hsl(var(--border));display:flex;align-items:center;justify-content:center;gap:7px;border-radius:999px;background:#f8f3fc;color:#69447d;font:700 12px Montserrat,system-ui;padding:8px 12px;border-color:#e8dcef}
+ .ft-mobile-tools button svg{width:16px;height:16px;flex-shrink:0}
+ .ft-mobile-tools button[aria-expanded=true]{background:linear-gradient(110deg,#592082,#872771);border-color:transparent;color:white}
+ [data-ft-day]{border-radius:999px!important}
+ [data-ft-day].bg-card{background:linear-gradient(135deg,#632697,#93266c)!important;color:white!important;box-shadow:0 3px 10px #7225b52b!important}
  .ft-mobile-tools button:focus-visible{outline:3px solid #a855f7}
  [data-ft-filters]{display:none!important;overflow:visible!important;flex-wrap:wrap;gap:8px!important;padding-bottom:0!important}
  [data-ft-filters-open] [data-ft-filters]{display:flex!important}
@@ -287,7 +401,7 @@
  [data-ft-mode="list"] [data-ft-slot] .overflow-hidden:has(.absolute.bottom-2.right-2) > .ft-calendar{margin-bottom:64px}
  [data-ft-mobile] ~ footer{overflow-wrap:anywhere}
  body:has([data-ft-mobile]) #ai-chat-popup{display:none!important}
- [data-ft-dialog]{width:calc(100vw - 24px);max-height:calc(100dvh - 24px)!important;padding:16px!important}
+ [data-ft-dialog]{width:calc(100vw - 24px);max-height:calc(100dvh - 24px)!important;padding:20px!important}
  [data-ft-dialog] .ft-actions{display:grid;grid-template-columns:1fr}
  [data-ft-dialog] .ft-actions button{width:100%;font-size:14px}
 }
@@ -323,7 +437,7 @@
             tools.className = "ft-mobile-tools";
             const filterButton = document.createElement("button");
             filterButton.type = "button";
-            filterButton.textContent = "Filtry";
+            buttonContent(filterButton, "Filtry", "filter");
             filterButton.setAttribute("aria-expanded", String(filtersOpen));
             filterButton.setAttribute("aria-controls", "ft-mobile-filter-panel");
             filterButton.onclick = () => {
@@ -333,11 +447,11 @@
             };
             const viewButton = document.createElement("button");
             viewButton.type = "button";
-            viewButton.textContent = mode === "list" ? "Oryginalna siatka" : "Lista zaj\u0119\u0107";
+            buttonContent(viewButton, mode === "list" ? "Oryginalna siatka" : "Lista zaj\u0119\u0107", mode === "list" ? "grid" : "list");
             viewButton.onclick = () => {
               mode = mode === "list" ? "grid" : "list";
               main2.dataset.ftMode = mode;
-              viewButton.textContent = mode === "list" ? "Oryginalna siatka" : "Lista zaj\u0119\u0107";
+              buttonContent(viewButton, mode === "list" ? "Oryginalna siatka" : "Lista zaj\u0119\u0107", mode === "list" ? "grid" : "list");
             };
             tools.append(filterButton, viewButton);
             container.insertBefore(tools, filters ?? null);
