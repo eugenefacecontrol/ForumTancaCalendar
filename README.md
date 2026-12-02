@@ -42,12 +42,12 @@ npm run test:smoke
 
 Репозиторий: [eugenefacecontrol/ForumTancaCalendar](https://github.com/eugenefacecontrol/ForumTancaCalendar). Push запускает CI. Release публикуется отдельно. Release workflow при публикации GitHub release проверяет проект и прикрепляет `forumtanca.user.js`. Перед release измените версию в package.json и package-lock.json через `npm version <version> --no-git-tag-version`; tag должен совпадать с `v<version>`.
 
-При сборке в GitHub Actions переменная `GITHUB_REPOSITORY` автоматически задаёт реальные `@downloadURL` / `@updateURL` на `releases/latest/download/forumtanca.user.js`. Для локальной сборки после создания репозитория:
+При сборке в GitHub Actions переменная `GITHUB_REPOSITORY` автоматически задаёт реальные `@downloadURL` / `@updateURL` на `https://raw.githubusercontent.com/OWNER/REPOSITORY/main/dist/forumtanca.user.js`. Для локальной сборки после создания репозитория:
 
 ```sh
 GITHUB_REPOSITORY=OWNER/REPOSITORY npm run build
 ```
 
-Артефакт в репозитории содержит ссылки обновления на GitHub Releases; они станут доступны после публикации первого release. Tampermonkey может проверять обновления по metadata; поведение Userscripts зависит от версии, ручная замена файла остаётся доступной. Публикация новых release выполняется через GitHub Releases.
+Ссылки установки и обновления ведут на raw-файл `dist/forumtanca.user.js` в ветке `main` и не требуют release. По умолчанию локальная сборка использует `eugenefacecontrol/ForumTancaCalendar`; `GITHUB_REPOSITORY` позволяет переопределить репозиторий. Tampermonkey может проверять обновления по metadata; поведение Userscripts зависит от версии, ручная замена файла остаётся доступной. Публикация новых release выполняется через GitHub Releases.
 
 В v1 не включены batch export, фильтры, подписки, GitHub Pages, регулярная генерация календарей или Chrome Extension. Модули модели и генераторов пригодны для этих расширений.

@@ -1,14 +1,14 @@
 // ==UserScript==
 // @name         Forum Tańca Calendar
 // @namespace    forumtanca-calendar
-// @version      0.2.0
+// @version      0.2.1
 // @description  Dodaj zajęcia Forum Tańca do Apple Calendar lub Google Calendar.
 // @match        https://forumtanca.pl/*
 // @match        https://www.forumtanca.pl/*
 // @run-at       document-idle
 // @grant        none
-// @downloadURL  https://github.com/eugenefacecontrol/ForumTancaCalendar/releases/latest/download/forumtanca.user.js
-// @updateURL    https://github.com/eugenefacecontrol/ForumTancaCalendar/releases/latest/download/forumtanca.user.js
+// @downloadURL  https://raw.githubusercontent.com/eugenefacecontrol/ForumTancaCalendar/main/dist/forumtanca.user.js
+// @updateURL    https://raw.githubusercontent.com/eugenefacecontrol/ForumTancaCalendar/main/dist/forumtanca.user.js
 // ==/UserScript==
 "use strict";
 (() => {
