@@ -1,4 +1,5 @@
 export const calendarStyle=`
+.ft-room{display:inline-flex;align-items:center;margin:3px 0 2px;padding:3px 9px;border-radius:999px;background:#f1e9f8;color:#70448b;font:700 11px/1.4 "Open Sans",system-ui;white-space:nowrap}
 .ft-calendar,[data-ft-dialog]{--ft-violet:#7225b5;--ft-pink:#c12880;--ft-ink:#261b36;--ft-soft:#f6f1fb;--ft-line:#e9dfef;font-family:Montserrat,"Open Sans",system-ui,sans-serif}
 .ft-calendar{display:flex;align-items:center;justify-content:center;gap:8px;position:relative;z-index:30;margin:8px;max-width:calc(100% - 16px);min-height:44px;padding:11px 16px;border:0;border-radius:999px;font-size:12px;line-height:1.35;font-weight:700;color:white;background:linear-gradient(110deg,#301747,#622b83);box-shadow:0 3px 10px #51217c20;cursor:pointer;transition:background .18s,box-shadow .18s,transform .18s}
 .ft-calendar svg{flex-shrink:0;width:17px;height:17px;color:#edc8ff}

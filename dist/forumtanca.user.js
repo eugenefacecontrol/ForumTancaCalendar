@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Forum Tańca Calendar
 // @namespace    forumtanca-calendar
-// @version      0.3.1
+// @version      0.4.0
 // @description  Dodaj zajęcia Forum Tańca do Apple Calendar lub Google Calendar.
 // @match        https://forumtanca.pl/*
 // @match        https://www.forumtanca.pl/*
@@ -51,9 +51,11 @@
     return days.findIndex((day) => [...root.querySelectorAll("button")].some((b) => b.textContent?.trim() === day && b.classList.contains("bg-card")));
   }
   function parse(root, data = []) {
+    const schedule = root.querySelector('main[aria-label^="Grafik zaj\u0119\u0107"]');
+    if (!schedule) return [];
     const weekday = selectedDay(root);
     if (weekday < 0) return [];
-    return [...root.querySelectorAll("h3")].flatMap((h) => {
+    return [...schedule.querySelectorAll("h3")].flatMap((h) => {
       const element = h.closest("div.h-full.rounded-xl.overflow-hidden");
       if (!element) return [];
       const time = element.querySelector("span.uppercase")?.textContent?.match(/^(\d{2}:\d{2})\s*[-–]\s*(\d{2}:\d{2})$/);
@@ -64,7 +66,7 @@
       const candidates = data.filter((c) => c.name === title && c.start_time === time[1] && c.day_of_week === dayKeys[weekday] && (!instructor || Array.isArray(c.instructors) && c.instructors.join(" & ") === instructor));
       const extra = candidates.length === 1 ? candidates[0] : void 0;
       if (extra?.is_cancelled || /odwołane|szkoła zamknięta|koniec cyklu/i.test(element.textContent ?? "")) return [];
-      return [{ element, weekday, startDate: extra?.start_date ?? void 0, event: { title, start: time[1], end: time[2], instructor, room: extra?.room_number?.toString(), level: extra?.level, notes: h.parentElement?.querySelector("p")?.textContent ?? void 0, address, source: "https://forumtanca.pl/grafik" } }];
+      return [{ element, weekday, startDate: extra?.start_date ?? void 0, event: { title, start: time[1], end: time[2], instructor, room: typeof extra?.room_number === "number" && Number.isInteger(extra.room_number) && extra.room_number > 0 ? String(extra.room_number) : void 0, level: extra?.level, notes: h.parentElement?.querySelector("p")?.textContent ?? void 0, address, source: "https://forumtanca.pl/grafik" } }];
     });
   }
 
@@ -146,6 +148,7 @@
 
   // src/ui-style.ts
   var calendarStyle = `
+.ft-room{display:inline-flex;align-items:center;margin:3px 0 2px;padding:3px 9px;border-radius:999px;background:#f1e9f8;color:#70448b;font:700 11px/1.4 "Open Sans",system-ui;white-space:nowrap}
 .ft-calendar,[data-ft-dialog]{--ft-violet:#7225b5;--ft-pink:#c12880;--ft-ink:#261b36;--ft-soft:#f6f1fb;--ft-line:#e9dfef;font-family:Montserrat,"Open Sans",system-ui,sans-serif}
 .ft-calendar{display:flex;align-items:center;justify-content:center;gap:8px;position:relative;z-index:30;margin:8px;max-width:calc(100% - 16px);min-height:44px;padding:11px 16px;border:0;border-radius:999px;font-size:12px;line-height:1.35;font-weight:700;color:white;background:linear-gradient(110deg,#301747,#622b83);box-shadow:0 3px 10px #51217c20;cursor:pointer;transition:background .18s,box-shadow .18s,transform .18s}
 .ft-calendar svg{flex-shrink:0;width:17px;height:17px;color:#edc8ff}
@@ -194,10 +197,52 @@
 @media(prefers-reduced-motion:reduce){.ft-calendar,[data-ft-dialog] *{transition:none!important}}
 `;
 
+  // src/observe.ts
+  var mainSelector = 'main[aria-label^="Grafik zaj\u0119\u0107"]';
+  var ownSelector = ".ft-calendar,.ft-room,.ft-mobile-tools,.ft-person,[data-ft-dialog],[data-ft-profile]";
+  var listeners = /* @__PURE__ */ new Set();
+  var observer;
+  var pending = false;
+  function refreshSchedule() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => {
+      pending = false;
+      for (const listener of listeners) listener();
+    });
+  }
+  function owned(node) {
+    return node instanceof Element && node.matches(ownSelector);
+  }
+  function watchSchedule(listener) {
+    listeners.add(listener);
+    if (!observer) {
+      observer = new MutationObserver((records) => {
+        const main2 = document.querySelector(mainSelector);
+        if (records.some((r) => {
+          const target = r.target instanceof Element ? r.target : r.target.parentElement;
+          if (target?.closest(ownSelector)) return false;
+          if (r.type === "childList" && [...r.addedNodes, ...r.removedNodes].length && [...r.addedNodes, ...r.removedNodes].every(owned)) return false;
+          if (main2?.contains(r.target)) return !target?.closest("nav,footer");
+          return r.type === "childList" && [...r.addedNodes, ...r.removedNodes].some((n) => n instanceof Element && (n.matches(mainSelector) || !!n.querySelector(mainSelector)));
+        })) refreshSchedule();
+      });
+      observer.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
+    }
+    listener();
+    return () => {
+      listeners.delete(listener);
+      if (!listeners.size) {
+        observer?.disconnect();
+        observer = void 0;
+      }
+    };
+  }
+
   // src/ui.ts
-  function dateInCurrentWeek(weekday, today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Warsaw" }).format(/* @__PURE__ */ new Date())) {
+  function nextOccurrenceDate(weekday, today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Warsaw" }).format(/* @__PURE__ */ new Date())) {
     const current = ((/* @__PURE__ */ new Date(`${today}T12:00:00Z`)).getUTCDay() + 6) % 7;
-    return shiftDate(today, weekday - current);
+    return shiftDate(today, (weekday - current + 7) % 7);
   }
   function show(lesson) {
     document.querySelector("[data-ft-dialog]")?.remove();
@@ -224,13 +269,13 @@
     top.append(brand, close);
     const teachers = document.createElement("p");
     teachers.className = "ft-teachers";
-    teachers.textContent = lesson.event.instructor ?? "";
+    teachers.textContent = [lesson.event.instructor, lesson.event.room && `Sala ${lesson.event.room}`].filter(Boolean).join(" \xB7 ");
     const label = document.createElement("label");
     label.textContent = "Data zaj\u0119\u0107 (Europe/Warsaw) ";
     const date = document.createElement("input");
     date.type = "date";
     date.required = true;
-    date.value = dateInCurrentWeek(lesson.weekday);
+    date.value = nextOccurrenceDate(lesson.weekday);
     label.append(date);
     const datePreview = document.createElement("span");
     datePreview.dataset.ftDate = "";
@@ -325,8 +370,21 @@
       const found = parse(document, data);
       const active = new Set(found.map((l) => l.element));
       for (const b of document.querySelectorAll(".ft-calendar")) if (!b.parentElement || !active.has(b.parentElement)) b.remove();
+      for (const badge of document.querySelectorAll(".ft-room")) if (!badge.closest("div.h-full.rounded-xl.overflow-hidden") || !active.has(badge.closest("div.h-full.rounded-xl.overflow-hidden"))) badge.remove();
       for (const lesson of found) {
         lessons.set(lesson.element, lesson);
+        const existing = lesson.element.querySelector(".ft-room");
+        if (lesson.event.room) {
+          const text = `Sala ${lesson.event.room}`;
+          if (existing) {
+            if (existing.textContent !== text) existing.textContent = text;
+          } else {
+            const badge = document.createElement("span");
+            badge.className = "ft-room";
+            badge.textContent = text;
+            lesson.element.querySelector("h3")?.insertAdjacentElement("afterend", badge);
+          }
+        } else existing?.remove();
         if (lesson.element.querySelector(".ft-calendar")) continue;
         const button = document.createElement("button");
         button.type = "button";
@@ -341,20 +399,11 @@
         lesson.element.append(button);
       }
     };
-    let pending = false;
-    const observer = new MutationObserver((records) => {
-      if (records.every((r) => r.target instanceof Element && r.target.closest("[data-ft-dialog]"))) return;
-      if (!pending) {
-        pending = true;
-        requestAnimationFrame(() => {
-          pending = false;
-          scan();
-        });
-      }
-    });
-    observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class"] });
-    scan();
-    return observer;
+    const disconnect = watchSchedule(scan);
+    return { disconnect, update: (next) => {
+      data = next;
+      refreshSchedule();
+    } };
   }
 
   // src/mobile.ts
@@ -374,32 +423,30 @@
  [data-ft-sticky] > .container{padding:8px 12px!important;display:flex!important;flex-direction:column;gap:8px!important}
  [data-ft-sticky] > .container > *{margin-top:0!important;margin-bottom:0!important}
  [data-ft-days]{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px!important;overflow:visible!important;width:100%;padding-bottom:0!important}
- [data-ft-day]{min-width:0!important;min-height:44px;padding:8px 0!important;white-space:normal!important;text-align:center}
+ [data-ft-day]{position:relative;min-width:0!important;min-height:44px;padding:8px 0!important;border-radius:999px!important;white-space:normal!important;text-align:center;background:#f4f1f7!important;color:#6b6174!important;-webkit-tap-highlight-color:transparent;transition:none!important}
  [data-ft-day] > span{font-size:0!important}
- [data-ft-day]::after{content:attr(data-ft-day);position:relative;z-index:1;font-size:13px;font-weight:700}
- .ft-mobile-tools{display:flex;gap:8px;width:100%}
- .ft-mobile-tools button{flex:1;min-height:44px;border:1px solid hsl(var(--border));display:flex;align-items:center;justify-content:center;gap:7px;border-radius:999px;background:#f8f3fc;color:#69447d;font:700 12px Montserrat,system-ui;padding:8px 12px;border-color:#e8dcef}
- .ft-mobile-tools button svg{width:16px;height:16px;flex-shrink:0}
+ [data-ft-day] > div.absolute{display:none!important}
+ [data-ft-day]::after{content:attr(data-ft-day);position:relative;z-index:2;font-size:13px;font-weight:700;color:inherit;pointer-events:none}
+ [data-ft-day][data-ft-selected=true]{background:linear-gradient(135deg,#632697,#93266c)!important;color:#fff!important;box-shadow:0 3px 10px #7225b52b!important}
+ .ft-mobile-tools{display:flex;align-items:center;gap:12px;width:100%}
+ .ft-mobile-tools button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:120px;padding:8px 16px;border:1px solid #e8dcef;border-radius:999px;background:#f8f3fc;color:#69447d;font:700 12px Montserrat,system-ui;-webkit-tap-highlight-color:transparent}
+ .ft-mobile-tools svg{width:16px;height:16px;flex-shrink:0}
+ .ft-mobile-hint{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:1;font:11px system-ui;color:#887294}
  .ft-mobile-tools button[aria-expanded=true]{background:linear-gradient(110deg,#592082,#872771);border-color:transparent;color:white}
- [data-ft-day]{border-radius:999px!important}
- [data-ft-day].bg-card{background:linear-gradient(135deg,#632697,#93266c)!important;color:white!important;box-shadow:0 3px 10px #7225b52b!important}
  .ft-mobile-tools button:focus-visible{outline:3px solid #a855f7}
  [data-ft-filters]{display:none!important;overflow:visible!important;flex-wrap:wrap;gap:8px!important;padding-bottom:0!important}
  [data-ft-filters-open] [data-ft-filters]{display:flex!important}
- [data-ft-filters] > *{min-height:44px}
- [data-ft-filters] button{min-height:44px}
- [data-ft-mode="list"] [data-ft-schedule]{overflow:visible!important;margin:0!important;padding:0!important;touch-action:pan-y!important}
- [data-ft-mode="list"] [data-ft-list]{display:flex!important;flex-direction:column!important;gap:12px!important;min-width:0!important;width:100%!important}
- [data-ft-mode="list"] [data-ft-row]{display:contents!important}
- [data-ft-mode="list"] [data-ft-empty]{display:none!important}
- [data-ft-mode="list"] [data-ft-slot]{order:var(--ft-time,9999);grid-column:auto!important;width:100%!important;min-width:0!important;margin:0!important}
- [data-ft-mode="list"] [data-ft-slot] .h-full{height:auto!important}
- [data-ft-mode="list"] [data-ft-slot] h3{font-size:17px!important;line-height:1.35!important;overflow-wrap:anywhere}
- [data-ft-mode="list"] [data-ft-slot] .text-xs{font-size:13px;line-height:1.45}
- [data-ft-mode="list"] [data-ft-slot] .ft-calendar{margin:8px 12px 12px;width:calc(100% - 24px);max-width:calc(100% - 24px);font-size:14px;min-height:44px}
- [data-ft-mode="list"] [data-ft-slot] .ft-person{min-height:44px;white-space:normal;display:inline-flex;align-items:center;border-bottom:0;text-decoration:underline dotted;text-underline-offset:3px}
- [data-ft-mode="list"] [data-ft-slot] .overflow-hidden:has(.absolute.bottom-2.right-2) > .ft-calendar{margin-bottom:64px}
- [data-ft-mobile] ~ footer{overflow-wrap:anywhere}
+ [data-ft-filters] > *,[data-ft-filters] button{min-height:44px}
+ [data-ft-schedule]{--ft-column-width:clamp(150px,43vw,180px);overflow-x:auto!important;overflow-y:hidden!important;max-width:100%;margin:0!important;padding:0 0 8px!important;touch-action:pan-x pan-y!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#bca2ce #f5f0f8}
+ [data-ft-grid]{display:grid!important;grid-template-columns:repeat(var(--ft-columns),var(--ft-column-width))!important;gap:8px!important;width:max-content;min-width:100%}
+ [data-ft-slot]{min-width:0!important}
+ [data-ft-slot] h3{font-size:15px!important;line-height:1.35!important;overflow-wrap:anywhere}
+ [data-ft-slot] .ft-calendar{margin:8px;max-width:calc(100% - 16px);min-height:44px;padding:10px;font-size:11px;gap:6px}
+ [data-ft-slot] .ft-calendar svg{width:16px;height:16px}
+ [data-ft-slot] .ft-person{min-height:44px;white-space:normal;display:inline-flex;align-items:center;border-bottom:0;text-decoration:underline dotted;text-underline-offset:3px}
+ [data-ft-slot] .overflow-hidden:has(.absolute.bottom-2.right-2) > .ft-calendar{margin-bottom:64px}
+ [data-ft-slot] .snake-border{animation:none!important;filter:none!important}
+ [data-ft-slot] [style*="shimmer"]{animation:none!important}
  body:has([data-ft-mobile]) #ai-chat-popup{display:none!important}
  [data-ft-dialog]{width:calc(100vw - 24px);max-height:calc(100dvh - 24px)!important;padding:20px!important}
  [data-ft-dialog] .ft-actions{display:grid;grid-template-columns:1fr}
@@ -407,13 +454,13 @@
 }
 `;
     document.head.append(css);
-    let mode = "list", filtersOpen = false;
+    let filtersOpen = false;
     const scan = () => {
       const main2 = document.querySelector('main[aria-label^="Grafik zaj\u0119\u0107"]');
       if (!main2) return;
       main2.dataset.ftMobile = "";
-      main2.dataset.ftMode = mode;
-      const navigation = days.map((day) => [...main2.querySelectorAll("button")].find((b) => b.textContent?.trim() === day));
+      const buttons = [...main2.querySelectorAll("button")];
+      const navigation = days.map((day) => buttons.find((b) => b.textContent?.trim() === day));
       const strip = navigation[0]?.parentElement;
       if (strip && navigation.every((b) => b?.parentElement === strip)) {
         strip.dataset.ftDays = "";
@@ -421,7 +468,10 @@
         navigation.forEach((b, i) => {
           if (b) {
             b.dataset.ftDay = short[i];
+            const selected = String(b.classList.contains("bg-card"));
+            b.dataset.ftSelected = selected;
             b.setAttribute("aria-label", days[i]);
+            b.setAttribute("aria-pressed", selected);
           }
         });
         const sticky = strip.closest("div.sticky"), container = strip.parentElement;
@@ -445,15 +495,10 @@
               sticky.toggleAttribute("data-ft-filters-open", filtersOpen);
               filterButton.setAttribute("aria-expanded", String(filtersOpen));
             };
-            const viewButton = document.createElement("button");
-            viewButton.type = "button";
-            buttonContent(viewButton, mode === "list" ? "Oryginalna siatka" : "Lista zaj\u0119\u0107", mode === "list" ? "grid" : "list");
-            viewButton.onclick = () => {
-              mode = mode === "list" ? "grid" : "list";
-              main2.dataset.ftMode = mode;
-              buttonContent(viewButton, mode === "list" ? "Oryginalna siatka" : "Lista zaj\u0119\u0107", mode === "list" ? "grid" : "list");
-            };
-            tools.append(filterButton, viewButton);
+            const hint = document.createElement("span");
+            hint.className = "ft-mobile-hint";
+            hint.append("Przesu\u0144 grafik", icon("right"));
+            tools.append(filterButton, hint);
             container.insertBefore(tools, filters ?? null);
           }
           sticky.toggleAttribute("data-ft-filters-open", filtersOpen);
@@ -463,7 +508,6 @@
         if (child.tagName === "SECTION" && child.querySelector("h1")) child.dataset.ftHero = "";
         if (child.textContent?.includes("Nie musisz mie\u0107 pary!") && child.textContent.includes("Wystarczy przyj\u015B\u0107!") && child.tagName !== "FOOTER") child.dataset.ftPromo = "";
       }
-      const groups = /* @__PURE__ */ new Map();
       for (const h of main2.querySelectorAll("h3")) {
         const card = h.closest("div.h-full.rounded-xl.overflow-hidden");
         if (!card) continue;
@@ -471,43 +515,17 @@
         if (!scroll) continue;
         const root = scroll.firstElementChild;
         if (!(root instanceof HTMLElement) || !root.classList.contains("grid")) continue;
-        const grid = card.closest("div.grid");
-        if (!grid) continue;
-        let slot = card;
-        while (slot.parentElement && slot.parentElement !== grid) slot = slot.parentElement;
-        if (slot.parentElement !== grid) continue;
-        slot.dataset.ftSlot = "";
-        const time = card.querySelector("span.uppercase")?.textContent?.match(/^(\d{2}):(\d{2})/);
-        slot.style.setProperty("--ft-time", time ? String(Number(time[1]) * 60 + Number(time[2])) : "9999");
-        groups.set(root, scroll);
-      }
-      for (const [root, scroll] of groups) {
+        const count = root.style.gridTemplateColumns.match(/^repeat\(\s*(\d+)\s*,/);
+        if (!count) continue;
+        root.dataset.ftGrid = "";
         scroll.dataset.ftSchedule = "";
-        root.dataset.ftList = "";
-        for (const grid of [root, ...root.querySelectorAll("div.grid")]) {
-          if (grid !== root) grid.dataset.ftRow = "";
-          for (const child of grid.children) {
-            if (!(child instanceof HTMLElement)) continue;
-            if (!child.hasAttribute("data-ft-slot") && !child.querySelector("[data-ft-slot]")) child.dataset.ftEmpty = "";
-            else delete child.dataset.ftEmpty;
-          }
-        }
+        if (root.style.getPropertyValue("--ft-columns") !== count[1]) root.style.setProperty("--ft-columns", count[1]);
+        let slot = card;
+        while (slot.parentElement && slot.parentElement !== root) slot = slot.parentElement;
+        if (slot.parentElement === root) slot.dataset.ftSlot = "";
       }
     };
-    let pending = false;
-    const observer = new MutationObserver((records) => {
-      if (records.every((r) => r.target instanceof Element && r.target.closest("[data-ft-dialog],[data-ft-profile]"))) return;
-      if (!pending) {
-        pending = true;
-        requestAnimationFrame(() => {
-          pending = false;
-          scan();
-        });
-      }
-    });
-    observer.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
-    scan();
-    return observer;
+    return watchSchedule(scan);
   }
 
   // src/data/instructors.json
@@ -1005,13 +1023,18 @@
     }
     function position() {
       if (!anchor || !panel) return;
-      const box = anchor.getBoundingClientRect(), width = panel.getBoundingClientRect().width, height = panel.getBoundingClientRect().height;
-      panel.style.left = `${Math.max(12, Math.min(box.left, innerWidth - width - 12))}px`;
-      panel.style.top = `${Math.max(12, Math.min(box.bottom + 8, innerHeight - height - 12))}px`;
+      const box = anchor.getBoundingClientRect(), below = Math.max(0, innerHeight - box.bottom - 20), above = Math.max(0, box.top - 20);
+      const maxHeight = Math.min(480, innerHeight * 0.7, Math.max(below, above));
+      panel.style.maxHeight = `${maxHeight}px`;
+      const bounds = panel.getBoundingClientRect();
+      panel.style.left = `${Math.max(12, Math.min(box.left, innerWidth - bounds.width - 12))}px`;
+      panel.style.top = `${bounds.height <= below ? box.bottom + 8 : Math.max(12, box.top - bounds.height - 8)}px`;
     }
     function scan() {
       if (anchor && !anchor.isConnected) close();
-      for (const h of document.querySelectorAll("h3")) {
+      const schedule = document.querySelector('main[aria-label^="Grafik zaj\u0119\u0107"]');
+      if (!schedule) return;
+      for (const h of schedule.querySelectorAll("h3")) {
         const card = h.closest("div.h-full.rounded-xl.overflow-hidden");
         if (!card) continue;
         const span = h.parentElement?.querySelector("svg.lucide-users")?.parentElement?.querySelector("span");
@@ -1059,40 +1082,51 @@
     document.addEventListener("pointerdown", (e) => {
       if (panel && e.target instanceof Node && !panel.contains(e.target) && !anchor?.contains(e.target)) close();
     });
-    window.addEventListener("resize", position);
-    document.addEventListener("scroll", position, { passive: true, capture: true });
-    let pending = false;
-    const observer = new MutationObserver((records) => {
-      if (records.every((r) => r.target instanceof Element && r.target.closest("[data-ft-profile]"))) return;
-      if (!pending) {
-        pending = true;
-        requestAnimationFrame(() => {
-          pending = false;
-          scan();
-        });
+    let positionPending = false;
+    const queuePosition = () => {
+      if (!panel || positionPending) return;
+      positionPending = true;
+      requestAnimationFrame(() => {
+        positionPending = false;
+        position();
+      });
+    };
+    window.addEventListener("resize", queuePosition);
+    document.addEventListener("scroll", queuePosition, { passive: true, capture: true });
+    const disconnect = watchSchedule(scan);
+    return { disconnect, update: (next) => {
+      for (const [key, profile] of profileMap(next)) {
+        const existing = profiles.get(key);
+        if (existing) Object.assign(existing, profile);
       }
-    });
-    observer.observe(document.body, { subtree: true, childList: true, characterData: true });
-    scan();
-    return observer;
+    } };
   }
 
   // src/index.ts
-  async function main() {
+  function main() {
     startMobile();
-    let data = [];
-    let employees = [];
-    try {
-      const response = await fetch("https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/rag-data/rag.json", { signal: AbortSignal.timeout(6e3) });
-      if (response.ok) {
-        const json = await response.json();
-        if (json && typeof json === "object" && "employees" in json) employees = json.employees;
-        if (json && typeof json === "object" && "classes" in json && Array.isArray(json.classes)) data = json.classes.filter((c) => !!c && typeof c.name === "string" && typeof c.start_time === "string" && typeof c.day_of_week === "string");
+    const calendar = start(), profiles = startProfiles();
+    let loading = false;
+    watchSchedule(() => {
+      if (loading || !document.querySelector('main[aria-label^="Grafik zaj\u0119\u0107"]')) return;
+      loading = true;
+      void enrich();
+    });
+    async function enrich() {
+      let data = [];
+      let employees = [];
+      try {
+        const response = await fetch("https://dsbxazhqsgufxrmzgwks.supabase.co/storage/v1/object/public/rag-data/rag.json", { signal: AbortSignal.timeout(6e3) });
+        if (response.ok) {
+          const json = await response.json();
+          if (json && typeof json === "object" && "employees" in json) employees = json.employees;
+          if (json && typeof json === "object" && "classes" in json && Array.isArray(json.classes)) data = json.classes.filter((c) => !!c && typeof c.name === "string" && typeof c.start_time === "string" && typeof c.day_of_week === "string");
+        }
+      } catch {
       }
-    } catch {
+      calendar.update(data);
+      profiles.update(employees);
     }
-    start(data);
-    startProfiles(employees);
   }
-  void main();
+  main();
 })();
