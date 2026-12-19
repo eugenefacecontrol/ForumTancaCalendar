@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Forum Tańca Calendar
 // @namespace    forumtanca-calendar
-// @version      0.6.0
+// @version      0.7.0
 // @description  Dodaj zajęcia Forum Tańca do Apple Calendar lub Google Calendar.
 // @match        https://forumtanca.pl/*
 // @match        https://www.forumtanca.pl/*
@@ -422,29 +422,29 @@
  .ft-deck-zoom button{min-height:38px;padding:8px 10px;border:0;border-radius:999px;background:transparent;color:#887294;font:700 11px Montserrat,system-ui;white-space:nowrap;cursor:pointer}
  .ft-deck-zoom button[aria-pressed=true]{background:white;color:#6b2889;box-shadow:0 2px 7px #3b1a5815}
  .ft-deck-count{font:700 11px Montserrat,system-ui;color:#856b96;white-space:nowrap}
- [data-ft-view=cards] [data-ft-schedule]{scroll-snap-type:x mandatory;scroll-padding-inline:0;scrollbar-width:none;overflow-x:auto!important;overflow-y:hidden!important;padding-bottom:14px!important}
+ [data-ft-view=cards] [data-ft-schedule]{height:var(--ft-deck-height,calc(100svh - 200px));scroll-snap-type:both mandatory;scroll-padding:0;overscroll-behavior:contain;scrollbar-width:none;overflow:auto!important;padding-bottom:0!important}
  [data-ft-view=cards] [data-ft-schedule]::-webkit-scrollbar{display:none}
- [data-ft-view=cards] [data-ft-grid]{display:grid!important;grid-template-columns:repeat(var(--ft-deck-columns),calc(100% - 32px))!important;align-items:stretch;gap:12px!important;width:100%!important;min-width:0!important;padding:4px 32px 4px 0;box-sizing:content-box}
- [data-ft-view=cards] .ft-deck-room{display:block;position:relative;left:0;grid-column:1 / -1;grid-row:var(--ft-room-row);width:calc(100vw - 32px);box-sizing:border-box;margin:8px 0 0;padding:10px 12px;border-radius:12px;background:#f5eef9;color:#70488a;font:800 14px Montserrat,system-ui}
+ [data-ft-view=cards] [data-ft-grid]{display:grid!important;grid-template-columns:repeat(var(--ft-deck-columns),calc(var(--ft-deck-width,100vw) - 32px))!important;grid-template-rows:repeat(var(--ft-room-count),36px calc(var(--ft-room-page,400px) - 60px))!important;align-items:stretch;gap:12px!important;width:max-content!important;min-width:0!important;padding:0 32px 60px 0;box-sizing:content-box}
+ [data-ft-view=cards] .ft-deck-room{display:block;position:sticky;left:0;scroll-snap-align:start none;scroll-snap-stop:always;grid-column:1 / -1;grid-row:var(--ft-room-row);width:var(--ft-deck-width,calc(100vw - 32px));height:36px;box-sizing:border-box;margin:0;padding:8px 12px;border-radius:12px;background:#f5eef9;color:#70488a;font:800 14px Montserrat,system-ui}
  [data-ft-view=cards] [data-ft-deck-empty]{display:none!important}
- [data-ft-view=cards] [data-ft-slot]{position:relative;width:100%!important;grid-column:var(--ft-room-column)!important;grid-row:var(--ft-room-row)!important;scroll-snap-align:start;scroll-snap-stop:always;min-height:clamp(300px,calc(100svh - 320px),480px)}
+ [data-ft-view=cards] [data-ft-slot]{position:relative;width:100%!important;grid-column:var(--ft-room-column)!important;grid-row:var(--ft-room-row)!important;scroll-snap-align:none start;scroll-snap-stop:always;height:100%;min-height:0!important}
  [data-ft-view=cards] [data-ft-slot] > .h-full{height:100%!important}
  [data-ft-view=cards] [data-ft-slot] .overflow-hidden.h-full{height:100%!important;display:flex;flex-direction:column;border-radius:24px!important;box-shadow:0 5px 16px #2b153414}
  [data-ft-view=cards] [data-ft-slot] h3{font-size:22px!important;line-height:1.3!important;letter-spacing:-.3px}
- [data-ft-view=cards] [data-ft-slot] .p-3{padding:18px!important;flex:1}
+ [data-ft-view=cards] [data-ft-slot] .p-3{padding:16px!important;flex:1;min-height:0;overflow-y:auto}
  [data-ft-view=cards] [data-ft-slot] .text-xs{font-size:13px;line-height:1.5}
  [data-ft-view=cards] [data-ft-slot] .ft-room{margin-top:8px;font-size:12px}
  [data-ft-view=cards] [data-ft-slot] .ft-calendar{margin:12px 16px 16px;max-width:calc(100% - 32px);width:calc(100% - 32px);min-height:48px;font-size:13px}
  [data-ft-view=cards] [data-ft-slot] .overflow-hidden:has(.absolute.bottom-2.right-2) > .ft-calendar{margin-bottom:64px}
- [data-ft-view=cards][data-ft-zoom="2"] [data-ft-grid]{grid-template-columns:repeat(var(--ft-deck-columns),calc((100% - 44px)/2))!important}
- [data-ft-view=cards][data-ft-zoom="2"] [data-ft-slot]{min-height:210px}
+ [data-ft-view=cards][data-ft-zoom="2"] [data-ft-grid]{grid-template-columns:repeat(var(--ft-deck-columns),calc((var(--ft-deck-width,100vw) - 44px)/2))!important}
+ [data-ft-view=cards][data-ft-zoom="2"] [data-ft-slot]{min-height:0}
  [data-ft-view=cards][data-ft-zoom="2"] [data-ft-slot] h3{font-size:16px!important}
  [data-ft-view=cards][data-ft-zoom="2"] [data-ft-slot] .p-3{padding:12px!important}
  [data-ft-view=cards][data-ft-zoom="2"] [data-ft-slot] .p-3 > :not(h3):not(.ft-room),[data-ft-view=cards][data-ft-zoom="2"] [data-ft-slot] .ft-calendar,[data-ft-view=cards][data-ft-zoom="2"] [data-ft-slot] .absolute.bottom-2.right-2,[data-ft-view=cards][data-ft-zoom="2"] [data-ft-slot] .justify-end{display:none!important}
  [data-ft-view=cards][data-ft-zoom="2"] .ft-deck-open{display:block;position:absolute;inset:0;z-index:35;border:0;border-radius:24px;background:transparent;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
- [data-ft-view=cards][data-ft-zoom=all] [data-ft-schedule]{overflow:visible!important;scroll-snap-type:none}
- [data-ft-view=cards][data-ft-zoom=all] [data-ft-grid]{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;width:100%!important;padding:4px 0;box-sizing:border-box}
- [data-ft-view=cards][data-ft-zoom=all] [data-ft-slot]{width:auto!important;min-height:112px;scroll-snap-align:none;grid-row:var(--ft-overview-row)!important;grid-column:var(--ft-overview-column)!important}
+ [data-ft-view=cards][data-ft-zoom=all] [data-ft-schedule]{height:auto;overflow:visible!important;scroll-snap-type:none}
+ [data-ft-view=cards][data-ft-zoom=all] [data-ft-grid]{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:none!important;gap:8px!important;width:100%!important;padding:4px 0;box-sizing:border-box}
+ [data-ft-view=cards][data-ft-zoom=all] [data-ft-slot]{width:auto!important;min-height:112px!important;height:auto;scroll-snap-align:none;grid-row:var(--ft-overview-row)!important;grid-column:var(--ft-overview-column)!important}
  [data-ft-view=cards][data-ft-zoom=all] .ft-deck-room{grid-row:var(--ft-overview-row);position:static;width:100%}
  [data-ft-view=cards][data-ft-zoom=all] [data-ft-slot] .overflow-hidden.h-full{border-radius:14px!important;box-shadow:0 2px 7px #2b15340b}
  [data-ft-view=cards][data-ft-zoom=all] [data-ft-slot] .px-3.py-2{padding:5px!important}
@@ -493,42 +493,87 @@
     function chooseView(next) {
       view = next;
       save("ft.schedule.view", view);
+      for (const deck of decks.values()) if (view === "cards") {
+        deck.aligned = false;
+        deck.layoutDirty = true;
+        deck.target = { room: deck.activeRoom, index: deck.index };
+      }
       apply();
-      if (view === "grid") for (const deck of decks.values()) deck.scroll.scrollLeft = 0;
+      if (view === "grid") for (const deck of decks.values()) deck.scroll.scrollTo({ left: 0, top: 0 });
     }
     function chooseZoom(next, deck, index, slot) {
-      if (deck && index !== void 0) deck.index = index;
+      if (deck && index !== void 0) {
+        deck.index = index;
+        deck.activeRoom = slot ? deck.roomFor.get(slot) ?? 0 : deck.activeRoom;
+        deck.aligned = false;
+      }
       zoom = next;
       save("ft.schedule.zoom", zoom);
+      for (const item of decks.values()) {
+        item.layoutDirty = true;
+        clearTimeout(item.settleTimer);
+        item.target = zoom === "all" ? void 0 : { room: item.activeRoom, index: item.index };
+      }
       apply();
-      if (deck && index !== void 0) requestAnimationFrame(() => {
-        const target = slot ?? deck.scroll;
-        target.style.scrollMarginTop = `${(main2?.querySelector("[data-ft-sticky]")?.getBoundingClientRect().height ?? 0) + 60}px`;
-        target.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
-      });
+    }
+    function currentRoom(deck) {
+      return deck.rooms[deck.activeRoom];
     }
     function updateCounter(deck) {
-      const total = deck.columns, start2 = total ? Math.min(deck.index + 1, total) : 0, end = Math.min(deck.index + size(), total);
+      const total = currentRoom(deck)?.slots.length ?? 0, start2 = total ? Math.min(deck.index + 1, total) : 0, end = Math.min(deck.index + size(), total);
       deck.count.textContent = zoom === "all" ? `${deck.slots.length} zaj\u0119\u0107` : `${start2}${end > start2 ? `\u2013${end}` : ""} / ${total}`;
-      deck.caption.textContent = "Przesu\u0144 w bok \xB7 przewi\u0144 w d\xF3\u0142 do kolejnej sali";
+      deck.caption.textContent = `${currentRoom(deck)?.name ?? ""} \xB7 W d\xF3\u0142: nast\u0119pna sala`;
       deck.previous.disabled = deck.index === 0;
       deck.next.disabled = deck.index + size() >= total;
     }
-    function pinHeaders(deck) {
-      const offset = view === "cards" && zoom !== "all" ? deck.scroll.scrollLeft : 0;
-      for (const head of deck.heads.values()) head.style.transform = `translateX(${offset}px)`;
+    function nearestRoom(deck) {
+      let best = 0, distance = Infinity;
+      deck.rowOffsets.forEach((offset, index) => {
+        const d = Math.abs(deck.scroll.scrollTop - offset);
+        if (d < distance) {
+          distance = d;
+          best = index;
+        }
+      });
+      return best;
     }
     function measure(deck, restore) {
       if (!media.matches || view !== "cards" || zoom === "all") {
         updateCounter(deck);
         return;
       }
+      const width = deck.scroll.clientWidth, stickyHeight = main2?.querySelector("[data-ft-sticky]")?.getBoundingClientRect().height ?? 0, controlsHeight = deck.controls.getBoundingClientRect().height;
+      let height = Math.max(320, Math.min(zoom === "2" ? 360 : 640, innerHeight - stickyHeight - controlsHeight - 16));
+      if (width === deck.viewportWidth && Math.abs(height - deck.paneHeight) < 40) height = deck.paneHeight;
+      const geometryChanged = width !== deck.viewportWidth || height !== deck.paneHeight;
+      if (width !== deck.viewportWidth) {
+        deck.viewportWidth = width;
+        deck.root.style.setProperty("--ft-deck-width", `${width}px`);
+      }
+      if (height !== deck.paneHeight) {
+        deck.paneHeight = height;
+        deck.root.style.setProperty("--ft-room-page", `${height - 48}px`);
+        deck.scroll.style.setProperty("--ft-deck-height", `${height}px`);
+      }
       const first = deck.slots.find((s) => deck.columnFor.get(s) === 0), following = deck.slots.find((s) => deck.columnFor.get(s) === 1);
       if (!first) return;
       const a = first.getBoundingClientRect(), b = following?.getBoundingClientRect();
       deck.step = b ? Math.abs(b.left - a.left) : a.width + 12;
-      if (restore) deck.scroll.scrollLeft = deck.index * deck.step;
-      pinHeaders(deck);
+      const rootTop = deck.root.getBoundingClientRect().top;
+      deck.rowOffsets = deck.rooms.map((room) => room.head.getBoundingClientRect().top - rootTop);
+      deck.activeRoom = Math.max(0, Math.min(deck.activeRoom, deck.rooms.length - 1));
+      deck.index = Math.max(0, Math.min(deck.index, Math.max(0, (currentRoom(deck)?.slots.length ?? 1) - size())));
+      if (restore && (geometryChanged || deck.layoutDirty || deck.target)) {
+        const target = deck.target ?? { room: deck.activeRoom, index: deck.index };
+        const room = Math.max(0, Math.min(target.room, deck.rooms.length - 1)), index = Math.min(target.index, Math.max(0, (deck.rooms[room]?.slots.length ?? 1) - size()));
+        deck.scroll.scrollTo({ left: index * deck.step, top: deck.rowOffsets[room] ?? 0 });
+      }
+      deck.layoutDirty = false;
+      if (!deck.aligned) {
+        deck.aligned = true;
+        const top = deck.scroll.getBoundingClientRect().top + scrollY - stickyHeight - controlsHeight;
+        window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+      }
       updateCounter(deck);
     }
     function scheduleMeasure(deck, restore = false) {
@@ -539,12 +584,34 @@
         measure(deck, restore);
       });
     }
-    function move(deck, direction) {
-      const target = Math.max(0, Math.min(deck.columns - 1, deck.index + direction * size()));
+    function navigate(deck, room, index) {
+      deck.target = { room, index };
       requestAnimationFrame(() => {
         measure(deck, false);
-        deck.scroll.scrollTo({ left: target * deck.step, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+        const target = deck.target;
+        if (!target) return;
+        const row = Math.max(0, Math.min(target.room, deck.rooms.length - 1)), column = Math.max(0, Math.min(target.index, Math.max(0, (deck.rooms[row]?.slots.length ?? 1) - size())));
+        deck.scroll.scrollTo({ left: column * deck.step, top: deck.rowOffsets[row] ?? 0, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
       });
+    }
+    function move(deck, direction) {
+      const room = deck.target?.room ?? deck.activeRoom, index = deck.target?.index ?? deck.index;
+      const target = Math.max(0, Math.min(Math.max(0, (deck.rooms[room]?.slots.length ?? 1) - size()), index + direction * size()));
+      navigate(deck, room, target);
+    }
+    function moveRoom(deck, direction) {
+      const room = Math.max(0, Math.min(deck.rooms.length - 1, (deck.target?.room ?? deck.activeRoom) + direction));
+      navigate(deck, room, deck.target?.index ?? deck.index);
+    }
+    function settle(deck) {
+      if (!media.matches || view !== "cards" || zoom === "all") return;
+      deck.activeRoom = Math.max(0, Math.min(deck.rooms.length - 1, deck.target?.room ?? nearestRoom(deck)));
+      const maximum = Math.max(0, (currentRoom(deck)?.slots.length ?? 1) - size());
+      deck.index = Math.min(maximum, Math.max(0, deck.target?.index ?? Math.round(deck.scroll.scrollLeft / Math.max(1, deck.step))));
+      const left = deck.index * deck.step, top = deck.rowOffsets[deck.activeRoom] ?? 0;
+      if (Math.abs(left - deck.scroll.scrollLeft) > 1 || Math.abs(top - deck.scroll.scrollTop) > 1) deck.scroll.scrollTo({ left, top, behavior: "auto" });
+      else deck.target = void 0;
+      updateCounter(deck);
     }
     function apply(restore = true) {
       if (!main2) return;
@@ -556,13 +623,12 @@
         if (media.matches && view === "cards") {
           deck.scroll.setAttribute("tabindex", "0");
           deck.scroll.setAttribute("role", "region");
-          deck.scroll.setAttribute("aria-label", "Karty zaj\u0119\u0107");
+          deck.scroll.setAttribute("aria-label", "Karty zaj\u0119\u0107 \u2014 sale w pionie, zaj\u0119cia w poziomie");
         } else {
           deck.scroll.removeAttribute("tabindex");
           deck.scroll.removeAttribute("role");
           deck.scroll.removeAttribute("aria-label");
         }
-        pinHeaders(deck);
         updateCounter(deck);
         if (restore || deck.step <= 1) scheduleMeasure(deck, true);
       }
@@ -585,7 +651,7 @@
         button.setAttribute("aria-label", label);
         button.append(icon(drawing));
       }
-      const deck = { root, scroll, slots: [], controls, footer, count, caption, previous, next, zoomButtons, index: 0, step: 1, frame: false, day: "", roomSignature: "", columns: 0, heads: /* @__PURE__ */ new Map(), columnFor: /* @__PURE__ */ new Map(), stop: () => {
+      const deck = { root, scroll, slots: [], controls, footer, count, caption, previous, next, zoomButtons, index: 0, step: 1, frame: false, day: "", roomSignature: "", columns: 0, rooms: [], roomFor: /* @__PURE__ */ new Map(), activeRoom: 0, rowOffsets: [], aligned: false, settleTimer: void 0, paneHeight: 0, viewportWidth: 0, layoutDirty: true, target: void 0, heads: /* @__PURE__ */ new Map(), columnFor: /* @__PURE__ */ new Map(), stop: () => {
       } };
       for (const [key, text] of [["1", "1 karta"], ["2", "2 karty"], ["all", "Wszystkie"]]) {
         const button = document.createElement("button");
@@ -603,29 +669,54 @@
       next.onclick = () => move(deck, 1);
       let scrollPending = false;
       const onScroll = () => {
-        if (scrollPending || !media.matches || view !== "cards" || zoom === "all") return;
+        if (!media.matches || view !== "cards" || zoom === "all") return;
+        clearTimeout(deck.settleTimer);
+        deck.settleTimer = setTimeout(() => settle(deck), 140);
+        if (scrollPending) return;
         scrollPending = true;
         requestAnimationFrame(() => {
           scrollPending = false;
-          pinHeaders(deck);
-          const index = Math.round(scroll.scrollLeft / Math.max(1, deck.step));
-          if (index !== deck.index) {
-            deck.index = Math.max(0, Math.min(deck.columns - 1, index));
+          const room = nearestRoom(deck), index = Math.max(0, Math.min((deck.rooms[room]?.slots.length ?? 1) - 1, Math.round(scroll.scrollLeft / Math.max(1, deck.step))));
+          if (room !== deck.activeRoom || index !== deck.index) {
+            deck.activeRoom = room;
+            deck.index = index;
             updateCounter(deck);
           }
         });
       };
+      const onEnd = () => settle(deck);
       const onKey = (e) => {
         if (e.target !== scroll || view !== "cards" || zoom === "all") return;
-        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        if (["ArrowRight", "ArrowLeft", "ArrowUp", "ArrowDown"].includes(e.key)) {
           e.preventDefault();
-          move(deck, e.key === "ArrowRight" ? 1 : -1);
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") move(deck, e.key === "ArrowRight" ? 1 : -1);
+          else moveRoom(deck, e.key === "ArrowDown" ? 1 : -1);
         }
       };
+      const onTouchMove = (e) => {
+        if (media.matches && view === "cards") e.stopImmediatePropagation();
+      };
+      const interrupt = () => {
+        deck.target = void 0;
+        clearTimeout(deck.settleTimer);
+      };
+      scroll.addEventListener("pointerdown", interrupt, { passive: true });
+      scroll.addEventListener("wheel", interrupt, { passive: true });
+      scroll.addEventListener("touchmove", onTouchMove, { passive: true, capture: true });
       scroll.addEventListener("scroll", onScroll, { passive: true });
+      scroll.addEventListener("scrollend", onEnd);
       scroll.addEventListener("keydown", onKey);
+      const resizeObserver = typeof ResizeObserver === "undefined" ? void 0 : new ResizeObserver(() => scheduleMeasure(deck, true));
+      const sticky = main2?.querySelector("[data-ft-sticky]");
+      if (sticky) resizeObserver?.observe(sticky);
       deck.stop = () => {
+        scroll.removeEventListener("pointerdown", interrupt);
+        scroll.removeEventListener("wheel", interrupt);
+        clearTimeout(deck.settleTimer);
+        resizeObserver?.disconnect();
+        scroll.removeEventListener("touchmove", onTouchMove, true);
         scroll.removeEventListener("scroll", onScroll);
+        scroll.removeEventListener("scrollend", onEnd);
         scroll.removeEventListener("keydown", onKey);
         controls.remove();
         footer.remove();
@@ -672,7 +763,10 @@
         }).sort((a, b) => a.time - b.time || a.index - b.index).map((e) => e.slot);
         const changed = deck.day !== day || deck.slots.length !== ordered.length || ordered.some((slot, i) => slot !== deck.slots[i]);
         if (changed) {
+          deck.layoutDirty = true;
+          deck.target = { room: 0, index: 0 };
           deck.index = 0;
+          deck.activeRoom = 0;
           deck.day = day;
           deck.slots = ordered;
           for (const child of root.children) if (child instanceof HTMLElement && !child.classList.contains("ft-deck-room")) child.toggleAttribute("data-ft-deck-empty", !child.hasAttribute("data-ft-slot"));
@@ -692,13 +786,19 @@
         const roomSignature = ordered.map((slot) => slot.querySelector(".ft-room")?.textContent ?? "").join("|");
         const groupChanged = roomSignature !== deck.roomSignature;
         if (groupChanged) {
+          deck.layoutDirty = true;
+          deck.target = { room: 0, index: 0 };
           deck.roomSignature = roomSignature;
           deck.index = 0;
+          deck.activeRoom = 0;
         }
         let overviewRow = 1;
         deck.columns = Math.max(0, ...[...groups.values()].map((items) => items.length));
         root.style.setProperty("--ft-deck-columns", String(Math.max(1, deck.columns)));
         deck.columnFor.clear();
+        deck.roomFor.clear();
+        deck.rooms = [];
+        root.style.setProperty("--ft-room-count", String(Math.max(1, rooms.length)));
         for (const [key, head] of deck.heads) if (!groups.has(key)) {
           head.remove();
           deck.heads.delete(key);
@@ -712,12 +812,15 @@
             root.append(head);
             deck.heads.set(room, head);
           }
+          deck.rooms.push({ name: room, slots, head });
+          head.style.removeProperty("transform");
           const label = `${room} \xB7 ${slots.length}`;
           if (head.textContent !== label) head.textContent = label;
           head.style.setProperty("--ft-room-row", String(roomIndex * 2 + 1));
           head.style.setProperty("--ft-overview-row", String(overviewRow));
           slots.forEach((slot, column) => {
             deck.columnFor.set(slot, column);
+            deck.roomFor.set(slot, roomIndex);
             slot.style.setProperty("--ft-room-row", String(roomIndex * 2 + 2));
             slot.style.setProperty("--ft-room-column", String(column + 1));
             slot.style.setProperty("--ft-overview-row", String(overviewRow + 1 + Math.floor(column / 3)));
