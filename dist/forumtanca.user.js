@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Forum Tańca Calendar
 // @namespace    forumtanca-calendar
-// @version      0.5.0
+// @version      0.6.0
 // @description  Dodaj zajęcia Forum Tańca do Apple Calendar lub Google Calendar.
 // @match        https://forumtanca.pl/*
 // @match        https://www.forumtanca.pl/*
@@ -199,7 +199,7 @@
 
   // src/observe.ts
   var mainSelector = 'main[aria-label^="Grafik zaj\u0119\u0107"]';
-  var ownSelector = ".ft-calendar,.ft-room,.ft-mobile-tools,.ft-person,.ft-deck-controls,.ft-deck-footer,.ft-deck-open,[data-ft-dialog],[data-ft-profile]";
+  var ownSelector = ".ft-calendar,.ft-room,.ft-mobile-tools,.ft-person,.ft-deck-controls,.ft-deck-footer,.ft-deck-room,.ft-deck-open,[data-ft-dialog],[data-ft-profile]";
   var listeners = /* @__PURE__ */ new Set();
   var observer;
   var pending = false;
@@ -408,7 +408,7 @@
 
   // src/deck-style.ts
   var deckStyle = `
-.ft-deck-controls,.ft-deck-footer,.ft-view-switch,.ft-deck-open{display:none}
+.ft-deck-controls,.ft-deck-footer,.ft-view-switch,.ft-deck-open,.ft-deck-room{display:none}
 @media(max-width:767px){
  [data-ft-view=cards] [data-ft-hero]{display:none!important}
  .ft-mobile-tools{gap:8px}
@@ -424,9 +424,10 @@
  .ft-deck-count{font:700 11px Montserrat,system-ui;color:#856b96;white-space:nowrap}
  [data-ft-view=cards] [data-ft-schedule]{scroll-snap-type:x mandatory;scroll-padding-inline:0;scrollbar-width:none;overflow-x:auto!important;overflow-y:hidden!important;padding-bottom:14px!important}
  [data-ft-view=cards] [data-ft-schedule]::-webkit-scrollbar{display:none}
- [data-ft-view=cards] [data-ft-grid]{display:flex!important;align-items:stretch;gap:12px!important;width:100%!important;min-width:0!important;padding:4px 32px 4px 0;box-sizing:content-box}
+ [data-ft-view=cards] [data-ft-grid]{display:grid!important;grid-template-columns:repeat(var(--ft-deck-columns),calc(100% - 32px))!important;align-items:stretch;gap:12px!important;width:100%!important;min-width:0!important;padding:4px 32px 4px 0;box-sizing:content-box}
+ [data-ft-view=cards] .ft-deck-room{display:block;position:relative;left:0;grid-column:1 / -1;grid-row:var(--ft-room-row);width:calc(100vw - 32px);box-sizing:border-box;margin:8px 0 0;padding:10px 12px;border-radius:12px;background:#f5eef9;color:#70488a;font:800 14px Montserrat,system-ui}
  [data-ft-view=cards] [data-ft-deck-empty]{display:none!important}
- [data-ft-view=cards] [data-ft-slot]{order:var(--ft-deck-order);position:relative;flex:0 0 calc(100% - 32px);width:calc(100% - 32px)!important;grid-column:auto!important;scroll-snap-align:start;scroll-snap-stop:always;min-height:clamp(300px,calc(100svh - 320px),480px)}
+ [data-ft-view=cards] [data-ft-slot]{position:relative;width:100%!important;grid-column:var(--ft-room-column)!important;grid-row:var(--ft-room-row)!important;scroll-snap-align:start;scroll-snap-stop:always;min-height:clamp(300px,calc(100svh - 320px),480px)}
  [data-ft-view=cards] [data-ft-slot] > .h-full{height:100%!important}
  [data-ft-view=cards] [data-ft-slot] .overflow-hidden.h-full{height:100%!important;display:flex;flex-direction:column;border-radius:24px!important;box-shadow:0 5px 16px #2b153414}
  [data-ft-view=cards] [data-ft-slot] h3{font-size:22px!important;line-height:1.3!important;letter-spacing:-.3px}
@@ -435,14 +436,16 @@
  [data-ft-view=cards] [data-ft-slot] .ft-room{margin-top:8px;font-size:12px}
  [data-ft-view=cards] [data-ft-slot] .ft-calendar{margin:12px 16px 16px;max-width:calc(100% - 32px);width:calc(100% - 32px);min-height:48px;font-size:13px}
  [data-ft-view=cards] [data-ft-slot] .overflow-hidden:has(.absolute.bottom-2.right-2) > .ft-calendar{margin-bottom:64px}
- [data-ft-view=cards][data-ft-zoom="2"] [data-ft-slot]{flex:0 0 calc((100% - 44px)/2);width:calc((100% - 44px)/2)!important;min-height:210px}
+ [data-ft-view=cards][data-ft-zoom="2"] [data-ft-grid]{grid-template-columns:repeat(var(--ft-deck-columns),calc((100% - 44px)/2))!important}
+ [data-ft-view=cards][data-ft-zoom="2"] [data-ft-slot]{min-height:210px}
  [data-ft-view=cards][data-ft-zoom="2"] [data-ft-slot] h3{font-size:16px!important}
  [data-ft-view=cards][data-ft-zoom="2"] [data-ft-slot] .p-3{padding:12px!important}
  [data-ft-view=cards][data-ft-zoom="2"] [data-ft-slot] .p-3 > :not(h3):not(.ft-room),[data-ft-view=cards][data-ft-zoom="2"] [data-ft-slot] .ft-calendar,[data-ft-view=cards][data-ft-zoom="2"] [data-ft-slot] .absolute.bottom-2.right-2,[data-ft-view=cards][data-ft-zoom="2"] [data-ft-slot] .justify-end{display:none!important}
  [data-ft-view=cards][data-ft-zoom="2"] .ft-deck-open{display:block;position:absolute;inset:0;z-index:35;border:0;border-radius:24px;background:transparent;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
  [data-ft-view=cards][data-ft-zoom=all] [data-ft-schedule]{overflow:visible!important;scroll-snap-type:none}
  [data-ft-view=cards][data-ft-zoom=all] [data-ft-grid]{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;width:100%!important;padding:4px 0;box-sizing:border-box}
- [data-ft-view=cards][data-ft-zoom=all] [data-ft-slot]{width:auto!important;min-height:112px;scroll-snap-align:none}
+ [data-ft-view=cards][data-ft-zoom=all] [data-ft-slot]{width:auto!important;min-height:112px;scroll-snap-align:none;grid-row:var(--ft-overview-row)!important;grid-column:var(--ft-overview-column)!important}
+ [data-ft-view=cards][data-ft-zoom=all] .ft-deck-room{grid-row:var(--ft-overview-row);position:static;width:100%}
  [data-ft-view=cards][data-ft-zoom=all] [data-ft-slot] .overflow-hidden.h-full{border-radius:14px!important;box-shadow:0 2px 7px #2b15340b}
  [data-ft-view=cards][data-ft-zoom=all] [data-ft-slot] .px-3.py-2{padding:5px!important}
  [data-ft-view=cards][data-ft-zoom=all] [data-ft-slot] .uppercase{font-size:8px!important;white-space:nowrap}
@@ -493,33 +496,39 @@
       apply();
       if (view === "grid") for (const deck of decks.values()) deck.scroll.scrollLeft = 0;
     }
-    function chooseZoom(next, deck, index) {
+    function chooseZoom(next, deck, index, slot) {
       if (deck && index !== void 0) deck.index = index;
       zoom = next;
       save("ft.schedule.zoom", zoom);
       apply();
       if (deck && index !== void 0) requestAnimationFrame(() => {
-        deck.scroll.style.scrollMarginTop = `${(main2?.querySelector("[data-ft-sticky]")?.getBoundingClientRect().height ?? 0) + 60}px`;
-        deck.scroll.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+        const target = slot ?? deck.scroll;
+        target.style.scrollMarginTop = `${(main2?.querySelector("[data-ft-sticky]")?.getBoundingClientRect().height ?? 0) + 60}px`;
+        target.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
       });
     }
     function updateCounter(deck) {
-      const total = deck.slots.length, start2 = total ? Math.min(deck.index + 1, total) : 0, end = Math.min(deck.index + size(), total);
-      deck.count.textContent = zoom === "all" ? `${total} zaj\u0119\u0107` : `${start2}${end > start2 ? `\u2013${end}` : ""} / ${total}`;
-      deck.caption.textContent = "Przesu\u0144, aby zobaczy\u0107 kolejne zaj\u0119cia";
+      const total = deck.columns, start2 = total ? Math.min(deck.index + 1, total) : 0, end = Math.min(deck.index + size(), total);
+      deck.count.textContent = zoom === "all" ? `${deck.slots.length} zaj\u0119\u0107` : `${start2}${end > start2 ? `\u2013${end}` : ""} / ${total}`;
+      deck.caption.textContent = "Przesu\u0144 w bok \xB7 przewi\u0144 w d\xF3\u0142 do kolejnej sali";
       deck.previous.disabled = deck.index === 0;
       deck.next.disabled = deck.index + size() >= total;
+    }
+    function pinHeaders(deck) {
+      const offset = view === "cards" && zoom !== "all" ? deck.scroll.scrollLeft : 0;
+      for (const head of deck.heads.values()) head.style.transform = `translateX(${offset}px)`;
     }
     function measure(deck, restore) {
       if (!media.matches || view !== "cards" || zoom === "all") {
         updateCounter(deck);
         return;
       }
-      const first = deck.slots[0], following = deck.slots[1];
+      const first = deck.slots.find((s) => deck.columnFor.get(s) === 0), following = deck.slots.find((s) => deck.columnFor.get(s) === 1);
       if (!first) return;
       const a = first.getBoundingClientRect(), b = following?.getBoundingClientRect();
       deck.step = b ? Math.abs(b.left - a.left) : a.width + 12;
       if (restore) deck.scroll.scrollLeft = deck.index * deck.step;
+      pinHeaders(deck);
       updateCounter(deck);
     }
     function scheduleMeasure(deck, restore = false) {
@@ -531,8 +540,11 @@
       });
     }
     function move(deck, direction) {
-      deck.index = Math.max(0, Math.min(deck.slots.length - 1, deck.index + direction * size()));
-      deck.scroll.scrollTo({ left: deck.index * deck.step, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+      const target = Math.max(0, Math.min(deck.columns - 1, deck.index + direction * size()));
+      requestAnimationFrame(() => {
+        measure(deck, false);
+        deck.scroll.scrollTo({ left: target * deck.step, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+      });
     }
     function apply(restore = true) {
       if (!main2) return;
@@ -550,6 +562,7 @@
           deck.scroll.removeAttribute("role");
           deck.scroll.removeAttribute("aria-label");
         }
+        pinHeaders(deck);
         updateCounter(deck);
         if (restore || deck.step <= 1) scheduleMeasure(deck, true);
       }
@@ -572,7 +585,7 @@
         button.setAttribute("aria-label", label);
         button.append(icon(drawing));
       }
-      const deck = { root, scroll, slots: [], controls, footer, count, caption, previous, next, zoomButtons, index: 0, step: 1, frame: false, day: "", stop: () => {
+      const deck = { root, scroll, slots: [], controls, footer, count, caption, previous, next, zoomButtons, index: 0, step: 1, frame: false, day: "", roomSignature: "", columns: 0, heads: /* @__PURE__ */ new Map(), columnFor: /* @__PURE__ */ new Map(), stop: () => {
       } };
       for (const [key, text] of [["1", "1 karta"], ["2", "2 karty"], ["all", "Wszystkie"]]) {
         const button = document.createElement("button");
@@ -594,9 +607,10 @@
         scrollPending = true;
         requestAnimationFrame(() => {
           scrollPending = false;
+          pinHeaders(deck);
           const index = Math.round(scroll.scrollLeft / Math.max(1, deck.step));
           if (index !== deck.index) {
-            deck.index = Math.max(0, Math.min(deck.slots.length - 1, index));
+            deck.index = Math.max(0, Math.min(deck.columns - 1, index));
             updateCounter(deck);
           }
         });
@@ -615,6 +629,7 @@
         scroll.removeEventListener("keydown", onKey);
         controls.remove();
         footer.remove();
+        for (const head of deck.heads.values()) head.remove();
       };
       return deck;
     }
@@ -660,25 +675,71 @@
           deck.index = 0;
           deck.day = day;
           deck.slots = ordered;
-          scheduleMeasure(deck, true);
-          for (const child of root.children) if (child instanceof HTMLElement) child.toggleAttribute("data-ft-deck-empty", !child.hasAttribute("data-ft-slot"));
+          for (const child of root.children) if (child instanceof HTMLElement && !child.classList.contains("ft-deck-room")) child.toggleAttribute("data-ft-deck-empty", !child.hasAttribute("data-ft-slot"));
         }
-        ordered.forEach((slot, index) => {
-          if (slot.style.getPropertyValue("--ft-deck-order") !== String(index)) slot.style.setProperty("--ft-deck-order", String(index));
-          let button = slot.querySelector(":scope > .ft-deck-open");
-          if (!button) {
-            button = document.createElement("button");
-            button.type = "button";
-            button.className = "ft-deck-open";
-            slot.append(button);
-          }
-          button.setAttribute("aria-label", `Poka\u017C zaj\u0119cia: ${slot.querySelector("h3")?.textContent ?? ""}`);
-          button.onclick = (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            chooseZoom("1", deck, index);
-          };
+        const groups = /* @__PURE__ */ new Map();
+        for (const slot of ordered) {
+          const badge = slot.querySelector(".ft-room")?.textContent?.trim() ?? "";
+          const room = /^Sala \d+$/.test(badge) ? badge : "Pozosta\u0142e zaj\u0119cia";
+          const items = groups.get(room) ?? [];
+          items.push(slot);
+          groups.set(room, items);
+        }
+        const rooms = [...groups.keys()].sort((a, b) => {
+          const x = Number(a.match(/\d+/)?.[0] ?? Infinity), y = Number(b.match(/\d+/)?.[0] ?? Infinity);
+          return x - y;
         });
+        const roomSignature = ordered.map((slot) => slot.querySelector(".ft-room")?.textContent ?? "").join("|");
+        const groupChanged = roomSignature !== deck.roomSignature;
+        if (groupChanged) {
+          deck.roomSignature = roomSignature;
+          deck.index = 0;
+        }
+        let overviewRow = 1;
+        deck.columns = Math.max(0, ...[...groups.values()].map((items) => items.length));
+        root.style.setProperty("--ft-deck-columns", String(Math.max(1, deck.columns)));
+        deck.columnFor.clear();
+        for (const [key, head] of deck.heads) if (!groups.has(key)) {
+          head.remove();
+          deck.heads.delete(key);
+        }
+        rooms.forEach((room, roomIndex) => {
+          const slots = groups.get(room);
+          let head = deck.heads.get(room);
+          if (!head || !head.isConnected || head.parentElement !== root) {
+            head = document.createElement("h2");
+            head.className = "ft-deck-room";
+            root.append(head);
+            deck.heads.set(room, head);
+          }
+          const label = `${room} \xB7 ${slots.length}`;
+          if (head.textContent !== label) head.textContent = label;
+          head.style.setProperty("--ft-room-row", String(roomIndex * 2 + 1));
+          head.style.setProperty("--ft-overview-row", String(overviewRow));
+          slots.forEach((slot, column) => {
+            deck.columnFor.set(slot, column);
+            slot.style.setProperty("--ft-room-row", String(roomIndex * 2 + 2));
+            slot.style.setProperty("--ft-room-column", String(column + 1));
+            slot.style.setProperty("--ft-overview-row", String(overviewRow + 1 + Math.floor(column / 3)));
+            slot.style.setProperty("--ft-overview-column", String(column % 3 + 1));
+            let button = slot.querySelector(":scope > .ft-deck-open");
+            if (!button) {
+              button = document.createElement("button");
+              button.type = "button";
+              button.className = "ft-deck-open";
+              slot.append(button);
+            }
+            button.setAttribute("aria-label", `Poka\u017C zaj\u0119cia: ${slot.querySelector("h3")?.textContent ?? ""}`);
+            button.onclick = (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              chooseZoom("1", deck, column, slot);
+            };
+          });
+          overviewRow += 1 + Math.ceil(slots.length / 3);
+        });
+        deck.index = Math.max(0, Math.min(deck.index, deck.columns - 1));
+        if (changed || groupChanged || deck.step <= 1) scheduleMeasure(deck, true);
       }
       apply(false);
     }
@@ -1398,8 +1459,8 @@
 
   // src/index.ts
   function main() {
-    startMobile();
     const calendar = start(), profiles = startProfiles();
+    startMobile();
     let loading = false;
     watchSchedule(() => {
       if (loading || !document.querySelector('main[aria-label^="Grafik zaj\u0119\u0107"]')) return;
