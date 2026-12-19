@@ -1,5 +1,6 @@
 import {buttonContent,icon} from './icons.ts';
 import {days} from './parser.ts';
+import {startDeck} from './deck.ts';
 import {watchSchedule} from './observe.ts';
 
 // Keep React's grid, column spans, touch handlers and DOM order intact.
@@ -31,7 +32,7 @@ export function startMobile():()=>void {
  [data-ft-filters]{display:none!important;overflow:visible!important;flex-wrap:wrap;gap:8px!important;padding-bottom:0!important}
  [data-ft-filters-open] [data-ft-filters]{display:flex!important}
  [data-ft-filters] > *,[data-ft-filters] button{min-height:44px}
- [data-ft-schedule]{--ft-column-width:clamp(150px,43vw,180px);overflow-x:auto!important;overflow-y:hidden!important;max-width:100%;margin:0!important;padding:0 0 8px!important;touch-action:pan-x pan-y!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#bca2ce #f5f0f8}
+ [data-ft-schedule]{--ft-column-width:clamp(150px,43vw,180px);overflow-x:auto!important;overflow-y:hidden!important;max-width:100%;margin:0!important;padding:0 0 8px!important;touch-action:pan-x pan-y pinch-zoom!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#bca2ce #f5f0f8}
  [data-ft-grid]{display:grid!important;grid-template-columns:repeat(var(--ft-columns),var(--ft-column-width))!important;gap:8px!important;width:max-content;min-width:100%}
  [data-ft-slot]{min-width:0!important}
  [data-ft-slot] h3{font-size:15px!important;line-height:1.35!important;overflow-wrap:anywhere}
@@ -78,5 +79,5 @@ export function startMobile():()=>void {
  if(slot.parentElement===root)slot.dataset.ftSlot='';
  }
  };
- return watchSchedule(scan);
+ const stop=watchSchedule(scan),stopDeck=startDeck();return ()=>{stop();stopDeck();};
 }

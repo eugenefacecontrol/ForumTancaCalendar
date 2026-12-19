@@ -1,5 +1,5 @@
 const mainSelector='main[aria-label^="Grafik zajęć"]';
-const ownSelector='.ft-calendar,.ft-room,.ft-mobile-tools,.ft-person,[data-ft-dialog],[data-ft-profile]';
+const ownSelector='.ft-calendar,.ft-room,.ft-mobile-tools,.ft-person,.ft-deck-controls,.ft-deck-footer,.ft-deck-open,[data-ft-dialog],[data-ft-profile]';
 const listeners=new Set<()=>void>();
 let observer:MutationObserver|undefined,pending=false;
 export function refreshSchedule():void {if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;for(const listener of listeners)listener();});}

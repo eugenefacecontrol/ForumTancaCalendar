@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Forum Tańca Calendar
 // @namespace    forumtanca-calendar
-// @version      0.4.0
+// @version      0.5.0
 // @description  Dodaj zajęcia Forum Tańca do Apple Calendar lub Google Calendar.
 // @match        https://forumtanca.pl/*
 // @match        https://www.forumtanca.pl/*
@@ -199,7 +199,7 @@
 
   // src/observe.ts
   var mainSelector = 'main[aria-label^="Grafik zaj\u0119\u0107"]';
-  var ownSelector = ".ft-calendar,.ft-room,.ft-mobile-tools,.ft-person,[data-ft-dialog],[data-ft-profile]";
+  var ownSelector = ".ft-calendar,.ft-room,.ft-mobile-tools,.ft-person,.ft-deck-controls,.ft-deck-footer,.ft-deck-open,[data-ft-dialog],[data-ft-profile]";
   var listeners = /* @__PURE__ */ new Set();
   var observer;
   var pending = false;
@@ -406,6 +406,296 @@
     } };
   }
 
+  // src/deck-style.ts
+  var deckStyle = `
+.ft-deck-controls,.ft-deck-footer,.ft-view-switch,.ft-deck-open{display:none}
+@media(max-width:767px){
+ [data-ft-view=cards] [data-ft-hero]{display:none!important}
+ .ft-mobile-tools{gap:8px}
+ .ft-mobile-tools > button{min-width:84px;padding:8px 12px}
+ .ft-mobile-hint{display:none}
+ .ft-view-switch{display:flex;flex:1;padding:3px;gap:3px;border:1px solid #e8dcef;border-radius:999px;background:#f6f1fa}
+ .ft-view-switch button{min-width:0!important;min-height:38px;flex:1;border:0;background:transparent;padding:7px 10px;color:#836a91;font-size:12px}
+ .ft-view-switch button[aria-pressed=true]{background:linear-gradient(110deg,#632697,#93266c);color:white;box-shadow:0 2px 6px #7225b52b}
+ [data-ft-view=cards] .ft-deck-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 0 10px}
+ .ft-deck-zoom{display:flex;gap:3px;padding:3px;border-radius:999px;background:#f3eef8;min-width:0}
+ .ft-deck-zoom button{min-height:38px;padding:8px 10px;border:0;border-radius:999px;background:transparent;color:#887294;font:700 11px Montserrat,system-ui;white-space:nowrap;cursor:pointer}
+ .ft-deck-zoom button[aria-pressed=true]{background:white;color:#6b2889;box-shadow:0 2px 7px #3b1a5815}
+ .ft-deck-count{font:700 11px Montserrat,system-ui;color:#856b96;white-space:nowrap}
+ [data-ft-view=cards] [data-ft-schedule]{scroll-snap-type:x mandatory;scroll-padding-inline:0;scrollbar-width:none;overflow-x:auto!important;overflow-y:hidden!important;padding-bottom:14px!important}
+ [data-ft-view=cards] [data-ft-schedule]::-webkit-scrollbar{display:none}
+ [data-ft-view=cards] [data-ft-grid]{display:flex!important;align-items:stretch;gap:12px!important;width:100%!important;min-width:0!important;padding:4px 32px 4px 0;box-sizing:content-box}
+ [data-ft-view=cards] [data-ft-deck-empty]{display:none!important}
+ [data-ft-view=cards] [data-ft-slot]{order:var(--ft-deck-order);position:relative;flex:0 0 calc(100% - 32px);width:calc(100% - 32px)!important;grid-column:auto!important;scroll-snap-align:start;scroll-snap-stop:always;min-height:clamp(300px,calc(100svh - 320px),480px)}
+ [data-ft-view=cards] [data-ft-slot] > .h-full{height:100%!important}
+ [data-ft-view=cards] [data-ft-slot] .overflow-hidden.h-full{height:100%!important;display:flex;flex-direction:column;border-radius:24px!important;box-shadow:0 5px 16px #2b153414}
+ [data-ft-view=cards] [data-ft-slot] h3{font-size:22px!important;line-height:1.3!important;letter-spacing:-.3px}
+ [data-ft-view=cards] [data-ft-slot] .p-3{padding:18px!important;flex:1}
+ [data-ft-view=cards] [data-ft-slot] .text-xs{font-size:13px;line-height:1.5}
+ [data-ft-view=cards] [data-ft-slot] .ft-room{margin-top:8px;font-size:12px}
+ [data-ft-view=cards] [data-ft-slot] .ft-calendar{margin:12px 16px 16px;max-width:calc(100% - 32px);width:calc(100% - 32px);min-height:48px;font-size:13px}
+ [data-ft-view=cards] [data-ft-slot] .overflow-hidden:has(.absolute.bottom-2.right-2) > .ft-calendar{margin-bottom:64px}
+ [data-ft-view=cards][data-ft-zoom="2"] [data-ft-slot]{flex:0 0 calc((100% - 44px)/2);width:calc((100% - 44px)/2)!important;min-height:210px}
+ [data-ft-view=cards][data-ft-zoom="2"] [data-ft-slot] h3{font-size:16px!important}
+ [data-ft-view=cards][data-ft-zoom="2"] [data-ft-slot] .p-3{padding:12px!important}
+ [data-ft-view=cards][data-ft-zoom="2"] [data-ft-slot] .p-3 > :not(h3):not(.ft-room),[data-ft-view=cards][data-ft-zoom="2"] [data-ft-slot] .ft-calendar,[data-ft-view=cards][data-ft-zoom="2"] [data-ft-slot] .absolute.bottom-2.right-2,[data-ft-view=cards][data-ft-zoom="2"] [data-ft-slot] .justify-end{display:none!important}
+ [data-ft-view=cards][data-ft-zoom="2"] .ft-deck-open{display:block;position:absolute;inset:0;z-index:35;border:0;border-radius:24px;background:transparent;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+ [data-ft-view=cards][data-ft-zoom=all] [data-ft-schedule]{overflow:visible!important;scroll-snap-type:none}
+ [data-ft-view=cards][data-ft-zoom=all] [data-ft-grid]{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;width:100%!important;padding:4px 0;box-sizing:border-box}
+ [data-ft-view=cards][data-ft-zoom=all] [data-ft-slot]{width:auto!important;min-height:112px;scroll-snap-align:none}
+ [data-ft-view=cards][data-ft-zoom=all] [data-ft-slot] .overflow-hidden.h-full{border-radius:14px!important;box-shadow:0 2px 7px #2b15340b}
+ [data-ft-view=cards][data-ft-zoom=all] [data-ft-slot] .px-3.py-2{padding:5px!important}
+ [data-ft-view=cards][data-ft-zoom=all] [data-ft-slot] .uppercase{font-size:8px!important;white-space:nowrap}
+ [data-ft-view=cards][data-ft-zoom=all] [data-ft-slot] .justify-end{display:none!important}
+ [data-ft-view=cards][data-ft-zoom=all] [data-ft-slot] .p-3{padding:8px!important}
+ [data-ft-view=cards][data-ft-zoom=all] [data-ft-slot] h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11px!important;line-height:1.35!important;letter-spacing:0}
+ [data-ft-view=cards][data-ft-zoom=all] [data-ft-slot] .p-3 > :not(h3):not(.ft-room),[data-ft-view=cards][data-ft-zoom=all] [data-ft-slot] .ft-calendar,[data-ft-view=cards][data-ft-zoom=all] [data-ft-slot] .absolute.bottom-2.right-2{display:none!important}
+ [data-ft-view=cards][data-ft-zoom=all] [data-ft-slot] .ft-room{margin-top:5px;padding:2px 5px;font-size:9px}
+ [data-ft-view=cards][data-ft-zoom=all] .ft-deck-open{display:block;position:absolute;inset:0;z-index:35;border:0;border-radius:14px;background:transparent;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+ .ft-deck-open:focus-visible{outline:3px solid #a855f7;outline-offset:2px}
+ [data-ft-view=cards] .ft-deck-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 0 14px}
+ .ft-deck-footer button{display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid #e8dcef;border-radius:50%;background:#faf6fd;color:#784b91;cursor:pointer}
+ .ft-deck-footer button:disabled{opacity:.3;cursor:default}
+ .ft-deck-footer span{font:11px/1.4 system-ui;color:#907b9d;text-align:center}
+ [data-ft-view=cards][data-ft-zoom=all] .ft-deck-footer{display:none}
+ [data-ft-schedule]:focus-visible{outline:2px solid #a855f7;outline-offset:3px}
+}
+`;
+
+  // src/deck.ts
+  function preference(key, fallback) {
+    try {
+      return localStorage.getItem(key) ?? fallback;
+    } catch {
+      return fallback;
+    }
+  }
+  function save(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+    }
+  }
+  function startDeck() {
+    const style = document.createElement("style");
+    style.id = "ft-deck-style";
+    style.textContent = deckStyle;
+    document.head.append(style);
+    let view = preference("ft.schedule.view", "cards") === "grid" ? "grid" : "cards";
+    const stored = preference("ft.schedule.zoom", "1");
+    let zoom = stored === "2" || stored === "all" ? stored : "1";
+    const media = matchMedia("(max-width:767px)"), decks = /* @__PURE__ */ new Map();
+    let main2 = null, viewButtons = /* @__PURE__ */ new Map();
+    const size = () => zoom === "2" ? 2 : 1;
+    function chooseView(next) {
+      view = next;
+      save("ft.schedule.view", view);
+      apply();
+      if (view === "grid") for (const deck of decks.values()) deck.scroll.scrollLeft = 0;
+    }
+    function chooseZoom(next, deck, index) {
+      if (deck && index !== void 0) deck.index = index;
+      zoom = next;
+      save("ft.schedule.zoom", zoom);
+      apply();
+      if (deck && index !== void 0) requestAnimationFrame(() => {
+        deck.scroll.style.scrollMarginTop = `${(main2?.querySelector("[data-ft-sticky]")?.getBoundingClientRect().height ?? 0) + 60}px`;
+        deck.scroll.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+      });
+    }
+    function updateCounter(deck) {
+      const total = deck.slots.length, start2 = total ? Math.min(deck.index + 1, total) : 0, end = Math.min(deck.index + size(), total);
+      deck.count.textContent = zoom === "all" ? `${total} zaj\u0119\u0107` : `${start2}${end > start2 ? `\u2013${end}` : ""} / ${total}`;
+      deck.caption.textContent = "Przesu\u0144, aby zobaczy\u0107 kolejne zaj\u0119cia";
+      deck.previous.disabled = deck.index === 0;
+      deck.next.disabled = deck.index + size() >= total;
+    }
+    function measure(deck, restore) {
+      if (!media.matches || view !== "cards" || zoom === "all") {
+        updateCounter(deck);
+        return;
+      }
+      const first = deck.slots[0], following = deck.slots[1];
+      if (!first) return;
+      const a = first.getBoundingClientRect(), b = following?.getBoundingClientRect();
+      deck.step = b ? Math.abs(b.left - a.left) : a.width + 12;
+      if (restore) deck.scroll.scrollLeft = deck.index * deck.step;
+      updateCounter(deck);
+    }
+    function scheduleMeasure(deck, restore = false) {
+      if (deck.frame) return;
+      deck.frame = true;
+      requestAnimationFrame(() => {
+        deck.frame = false;
+        measure(deck, restore);
+      });
+    }
+    function move(deck, direction) {
+      deck.index = Math.max(0, Math.min(deck.slots.length - 1, deck.index + direction * size()));
+      deck.scroll.scrollTo({ left: deck.index * deck.step, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+    }
+    function apply(restore = true) {
+      if (!main2) return;
+      main2.dataset.ftView = view;
+      main2.dataset.ftZoom = zoom;
+      for (const [key, button] of viewButtons) button.setAttribute("aria-pressed", String(key === view));
+      for (const deck of decks.values()) {
+        for (const [key, button] of deck.zoomButtons) button.setAttribute("aria-pressed", String(key === zoom));
+        if (media.matches && view === "cards") {
+          deck.scroll.setAttribute("tabindex", "0");
+          deck.scroll.setAttribute("role", "region");
+          deck.scroll.setAttribute("aria-label", "Karty zaj\u0119\u0107");
+        } else {
+          deck.scroll.removeAttribute("tabindex");
+          deck.scroll.removeAttribute("role");
+          deck.scroll.removeAttribute("aria-label");
+        }
+        updateCounter(deck);
+        if (restore || deck.step <= 1) scheduleMeasure(deck, true);
+      }
+    }
+    function create(root, scroll) {
+      const controls = document.createElement("div");
+      controls.className = "ft-deck-controls";
+      const group = document.createElement("div");
+      group.className = "ft-deck-zoom";
+      group.setAttribute("role", "group");
+      group.setAttribute("aria-label", "Rozmiar kart");
+      const count = document.createElement("span");
+      count.className = "ft-deck-count";
+      const zoomButtons = /* @__PURE__ */ new Map();
+      const footer = document.createElement("div");
+      footer.className = "ft-deck-footer";
+      const previous = document.createElement("button"), next = document.createElement("button"), caption = document.createElement("span");
+      for (const [button, label, drawing] of [[previous, "Poprzednie zaj\u0119cia", "left"], [next, "Nast\u0119pne zaj\u0119cia", "right"]]) {
+        button.type = "button";
+        button.setAttribute("aria-label", label);
+        button.append(icon(drawing));
+      }
+      const deck = { root, scroll, slots: [], controls, footer, count, caption, previous, next, zoomButtons, index: 0, step: 1, frame: false, day: "", stop: () => {
+      } };
+      for (const [key, text] of [["1", "1 karta"], ["2", "2 karty"], ["all", "Wszystkie"]]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = text;
+        button.onclick = () => chooseZoom(key);
+        zoomButtons.set(key, button);
+        group.append(button);
+      }
+      controls.append(group, count);
+      footer.append(previous, caption, next);
+      scroll.before(controls);
+      scroll.after(footer);
+      previous.onclick = () => move(deck, -1);
+      next.onclick = () => move(deck, 1);
+      let scrollPending = false;
+      const onScroll = () => {
+        if (scrollPending || !media.matches || view !== "cards" || zoom === "all") return;
+        scrollPending = true;
+        requestAnimationFrame(() => {
+          scrollPending = false;
+          const index = Math.round(scroll.scrollLeft / Math.max(1, deck.step));
+          if (index !== deck.index) {
+            deck.index = Math.max(0, Math.min(deck.slots.length - 1, index));
+            updateCounter(deck);
+          }
+        });
+      };
+      const onKey = (e) => {
+        if (e.target !== scroll || view !== "cards" || zoom === "all") return;
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          move(deck, e.key === "ArrowRight" ? 1 : -1);
+        }
+      };
+      scroll.addEventListener("scroll", onScroll, { passive: true });
+      scroll.addEventListener("keydown", onKey);
+      deck.stop = () => {
+        scroll.removeEventListener("scroll", onScroll);
+        scroll.removeEventListener("keydown", onKey);
+        controls.remove();
+        footer.remove();
+      };
+      return deck;
+    }
+    function scan() {
+      main2 = document.querySelector('main[aria-label^="Grafik zaj\u0119\u0107"]');
+      for (const [root, deck] of decks) if (!root.isConnected || !main2?.contains(root)) {
+        deck.stop();
+        decks.delete(root);
+      }
+      if (!main2) return;
+      const tools = main2.querySelector(".ft-mobile-tools");
+      if (tools && !tools.querySelector(".ft-view-switch")) {
+        const group = document.createElement("div");
+        group.className = "ft-view-switch";
+        group.setAttribute("role", "group");
+        group.setAttribute("aria-label", "Widok grafiku");
+        viewButtons = /* @__PURE__ */ new Map();
+        for (const [key, text] of [["cards", "Karty"], ["grid", "Siatka"]]) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = text;
+          button.onclick = () => chooseView(key);
+          group.append(button);
+          viewButtons.set(key, button);
+        }
+        tools.append(group);
+      }
+      const day = main2.querySelector("[data-ft-selected=true]")?.getAttribute("aria-label") ?? "";
+      for (const root of main2.querySelectorAll("[data-ft-grid]")) {
+        const scroll = root.closest("[data-ft-schedule]");
+        if (!scroll) continue;
+        let deck = decks.get(root);
+        if (!deck) {
+          deck = create(root, scroll);
+          decks.set(root, deck);
+        }
+        const ordered = [...root.querySelectorAll(":scope > [data-ft-slot]")].map((slot, index) => {
+          const text = slot.querySelector("span.uppercase")?.textContent ?? "", match = text.match(/^(\d{2}):(\d{2})/);
+          return { slot, index, time: match ? Number(match[1]) * 60 + Number(match[2]) : 9999 };
+        }).sort((a, b) => a.time - b.time || a.index - b.index).map((e) => e.slot);
+        const changed = deck.day !== day || deck.slots.length !== ordered.length || ordered.some((slot, i) => slot !== deck.slots[i]);
+        if (changed) {
+          deck.index = 0;
+          deck.day = day;
+          deck.slots = ordered;
+          scheduleMeasure(deck, true);
+          for (const child of root.children) if (child instanceof HTMLElement) child.toggleAttribute("data-ft-deck-empty", !child.hasAttribute("data-ft-slot"));
+        }
+        ordered.forEach((slot, index) => {
+          if (slot.style.getPropertyValue("--ft-deck-order") !== String(index)) slot.style.setProperty("--ft-deck-order", String(index));
+          let button = slot.querySelector(":scope > .ft-deck-open");
+          if (!button) {
+            button = document.createElement("button");
+            button.type = "button";
+            button.className = "ft-deck-open";
+            slot.append(button);
+          }
+          button.setAttribute("aria-label", `Poka\u017C zaj\u0119cia: ${slot.querySelector("h3")?.textContent ?? ""}`);
+          button.onclick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            chooseZoom("1", deck, index);
+          };
+        });
+      }
+      apply(false);
+    }
+    const stop = watchSchedule(scan);
+    const resize = () => {
+      for (const deck of decks.values()) scheduleMeasure(deck, true);
+    };
+    window.addEventListener("resize", resize, { passive: true });
+    media.addEventListener("change", refreshSchedule);
+    return () => {
+      stop();
+      window.removeEventListener("resize", resize);
+      media.removeEventListener("change", refreshSchedule);
+      for (const deck of decks.values()) deck.stop();
+    };
+  }
+
   // src/mobile.ts
   function startMobile() {
     const css = document.createElement("style");
@@ -437,7 +727,7 @@
  [data-ft-filters]{display:none!important;overflow:visible!important;flex-wrap:wrap;gap:8px!important;padding-bottom:0!important}
  [data-ft-filters-open] [data-ft-filters]{display:flex!important}
  [data-ft-filters] > *,[data-ft-filters] button{min-height:44px}
- [data-ft-schedule]{--ft-column-width:clamp(150px,43vw,180px);overflow-x:auto!important;overflow-y:hidden!important;max-width:100%;margin:0!important;padding:0 0 8px!important;touch-action:pan-x pan-y!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#bca2ce #f5f0f8}
+ [data-ft-schedule]{--ft-column-width:clamp(150px,43vw,180px);overflow-x:auto!important;overflow-y:hidden!important;max-width:100%;margin:0!important;padding:0 0 8px!important;touch-action:pan-x pan-y pinch-zoom!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#bca2ce #f5f0f8}
  [data-ft-grid]{display:grid!important;grid-template-columns:repeat(var(--ft-columns),var(--ft-column-width))!important;gap:8px!important;width:max-content;min-width:100%}
  [data-ft-slot]{min-width:0!important}
  [data-ft-slot] h3{font-size:15px!important;line-height:1.35!important;overflow-wrap:anywhere}
@@ -525,7 +815,11 @@
         if (slot.parentElement === root) slot.dataset.ftSlot = "";
       }
     };
-    return watchSchedule(scan);
+    const stop = watchSchedule(scan), stopDeck = startDeck();
+    return () => {
+      stop();
+      stopDeck();
+    };
   }
 
   // src/data/instructors.json
