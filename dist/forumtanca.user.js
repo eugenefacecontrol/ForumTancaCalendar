@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Forum Tańca Calendar
 // @namespace    forumtanca-calendar
-// @version      0.7.0
+// @version      0.7.1
 // @description  Dodaj zajęcia Forum Tańca do Apple Calendar lub Google Calendar.
 // @match        https://forumtanca.pl/*
 // @match        https://www.forumtanca.pl/*
@@ -422,12 +422,12 @@
  .ft-deck-zoom button{min-height:38px;padding:8px 10px;border:0;border-radius:999px;background:transparent;color:#887294;font:700 11px Montserrat,system-ui;white-space:nowrap;cursor:pointer}
  .ft-deck-zoom button[aria-pressed=true]{background:white;color:#6b2889;box-shadow:0 2px 7px #3b1a5815}
  .ft-deck-count{font:700 11px Montserrat,system-ui;color:#856b96;white-space:nowrap}
- [data-ft-view=cards] [data-ft-schedule]{height:var(--ft-deck-height,calc(100svh - 200px));scroll-snap-type:both mandatory;scroll-padding:0;overscroll-behavior:contain;scrollbar-width:none;overflow:auto!important;padding-bottom:0!important}
+ [data-ft-view=cards] [data-ft-schedule]{height:var(--ft-deck-height,calc(100svh - 200px));touch-action:pan-y pinch-zoom!important;scroll-snap-type:y mandatory;scroll-padding:0;overscroll-behavior:contain;scrollbar-width:none;overflow:auto!important;padding-bottom:0!important}
  [data-ft-view=cards] [data-ft-schedule]::-webkit-scrollbar{display:none}
  [data-ft-view=cards] [data-ft-grid]{display:grid!important;grid-template-columns:repeat(var(--ft-deck-columns),calc(var(--ft-deck-width,100vw) - 32px))!important;grid-template-rows:repeat(var(--ft-room-count),36px calc(var(--ft-room-page,400px) - 60px))!important;align-items:stretch;gap:12px!important;width:max-content!important;min-width:0!important;padding:0 32px 60px 0;box-sizing:content-box}
  [data-ft-view=cards] .ft-deck-room{display:block;position:sticky;left:0;scroll-snap-align:start none;scroll-snap-stop:always;grid-column:1 / -1;grid-row:var(--ft-room-row);width:var(--ft-deck-width,calc(100vw - 32px));height:36px;box-sizing:border-box;margin:0;padding:8px 12px;border-radius:12px;background:#f5eef9;color:#70488a;font:800 14px Montserrat,system-ui}
  [data-ft-view=cards] [data-ft-deck-empty]{display:none!important}
- [data-ft-view=cards] [data-ft-slot]{position:relative;width:100%!important;grid-column:var(--ft-room-column)!important;grid-row:var(--ft-room-row)!important;scroll-snap-align:none start;scroll-snap-stop:always;height:100%;min-height:0!important}
+ [data-ft-view=cards] [data-ft-slot]{position:relative;width:100%!important;grid-column:var(--ft-room-column)!important;grid-row:var(--ft-room-row)!important;height:100%;min-height:0!important}
  [data-ft-view=cards] [data-ft-slot] > .h-full{height:100%!important}
  [data-ft-view=cards] [data-ft-slot] .overflow-hidden.h-full{height:100%!important;display:flex;flex-direction:column;border-radius:24px!important;box-shadow:0 5px 16px #2b153414}
  [data-ft-view=cards] [data-ft-slot] h3{font-size:22px!important;line-height:1.3!important;letter-spacing:-.3px}
@@ -567,6 +567,7 @@
         const target = deck.target ?? { room: deck.activeRoom, index: deck.index };
         const room = Math.max(0, Math.min(target.room, deck.rooms.length - 1)), index = Math.min(target.index, Math.max(0, (deck.rooms[room]?.slots.length ?? 1) - size()));
         deck.scroll.scrollTo({ left: index * deck.step, top: deck.rowOffsets[room] ?? 0 });
+        deck.target = void 0;
       }
       deck.layoutDirty = false;
       if (!deck.aligned) {
@@ -693,9 +694,30 @@
           else moveRoom(deck, e.key === "ArrowDown" ? 1 : -1);
         }
       };
+      let start2;
+      const cancelSwipe = () => {
+        start2 = void 0;
+      };
+      const onTouchStart = (e) => {
+        start2 = media.matches && view === "cards" && zoom !== "all" && e.touches.length === 1 ? e.touches[0] : void 0;
+      };
       const onTouchMove = (e) => {
         if (media.matches && view === "cards") e.stopImmediatePropagation();
+        if (!start2) return;
+        const point = e.touches[0];
+        if (e.touches.length !== 1 || Math.abs(point.clientY - start2.clientY) > 16 && Math.abs(point.clientY - start2.clientY) >= Math.abs(point.clientX - start2.clientX)) cancelSwipe();
       };
+      const onTouchEnd = (e) => {
+        const origin = start2;
+        cancelSwipe();
+        if (!origin || !media.matches || view !== "cards" || zoom === "all") return;
+        const point = e.changedTouches[0];
+        const dx = point.clientX - origin.clientX, dy = point.clientY - origin.clientY;
+        if (Math.abs(dx) >= 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) move(deck, dx < 0 ? 1 : -1);
+      };
+      scroll.addEventListener("touchstart", onTouchStart, { passive: true, capture: true });
+      scroll.addEventListener("touchend", onTouchEnd, { passive: true, capture: true });
+      scroll.addEventListener("touchcancel", cancelSwipe, { passive: true, capture: true });
       const interrupt = () => {
         deck.target = void 0;
         clearTimeout(deck.settleTimer);
@@ -710,6 +732,9 @@
       const sticky = main2?.querySelector("[data-ft-sticky]");
       if (sticky) resizeObserver?.observe(sticky);
       deck.stop = () => {
+        scroll.removeEventListener("touchstart", onTouchStart, true);
+        scroll.removeEventListener("touchend", onTouchEnd, true);
+        scroll.removeEventListener("touchcancel", cancelSwipe, true);
         scroll.removeEventListener("pointerdown", interrupt);
         scroll.removeEventListener("wheel", interrupt);
         clearTimeout(deck.settleTimer);
@@ -842,9 +867,9 @@
           overviewRow += 1 + Math.ceil(slots.length / 3);
         });
         deck.index = Math.max(0, Math.min(deck.index, deck.columns - 1));
-        if (changed || groupChanged || deck.step <= 1) scheduleMeasure(deck, true);
       }
       apply(false);
+      for (const deck of decks.values()) if (deck.layoutDirty) measure(deck, true);
     }
     const stop = watchSchedule(scan);
     const resize = () => {

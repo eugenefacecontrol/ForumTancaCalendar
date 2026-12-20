@@ -32,7 +32,10 @@ export function startDeck():()=>void {
  const a=first.getBoundingClientRect(),b=following?.getBoundingClientRect();deck.step=b?Math.abs(b.left-a.left):a.width+12;
  const rootTop=deck.root.getBoundingClientRect().top;deck.rowOffsets=deck.rooms.map(room=>room.head.getBoundingClientRect().top-rootTop);
  deck.activeRoom=Math.max(0,Math.min(deck.activeRoom,deck.rooms.length-1));deck.index=Math.max(0,Math.min(deck.index,Math.max(0,(currentRoom(deck)?.slots.length??1)-size())));
- if(restore&&(geometryChanged||deck.layoutDirty||deck.target)){const target=deck.target??{room:deck.activeRoom,index:deck.index};const room=Math.max(0,Math.min(target.room,deck.rooms.length-1)),index=Math.min(target.index,Math.max(0,(deck.rooms[room]?.slots.length??1)-size()));deck.scroll.scrollTo({left:index*deck.step,top:deck.rowOffsets[room]??0});}
+ if(restore&&(geometryChanged||deck.layoutDirty||deck.target)){const target=deck.target??{room:deck.activeRoom,index:deck.index};const room=Math.max(0,Math.min(target.room,deck.rooms.length-1)),index=Math.min(target.index,Math.max(0,(deck.rooms[room]?.slots.length??1)-size()));deck.scroll.scrollTo({left:index*deck.step,top:deck.rowOffsets[room]??0});
+ // An instant restore to the current position emits no scrollend.
+ deck.target=undefined;
+ }
  deck.layoutDirty=false;
  if(!deck.aligned){deck.aligned=true;const top=deck.scroll.getBoundingClientRect().top+scrollY-stickyHeight-controlsHeight;window.scrollTo({top:Math.max(0,top),behavior:'auto'});}
  updateCounter(deck);
@@ -56,12 +59,38 @@ export function startDeck():()=>void {
  const onEnd=()=>settle(deck);
  const onKey=(e:KeyboardEvent)=>{if(e.target!==scroll||view!=='cards'||zoom==='all')return;if(['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();if(e.key==='ArrowRight'||e.key==='ArrowLeft')move(deck,e.key==='ArrowRight'?1:-1);else moveRoom(deck,e.key==='ArrowDown'?1:-1);}};
  // The school's non-passive touchmove handler calls window.scrollBy + preventDefault.
- // Let the browser pan and snap this viewport natively instead; never cancel the default gesture.
- const onTouchMove=(e:TouchEvent)=>{if(media.matches&&view==='cards')e.stopImmediatePropagation();};
+ // Native pan-y handles room changes. Only deliberate sideways swipes page lessons.
+ let start:Touch|undefined;
+ const cancelSwipe=()=>{start=undefined;};
+ const onTouchStart=(e:TouchEvent)=>{
+   start=media.matches&&view==='cards'&&zoom!=='all'&&e.touches.length===1?e.touches[0]:undefined;
+ };
+ const onTouchMove=(e:TouchEvent)=>{
+   if(media.matches&&view==='cards')e.stopImmediatePropagation();
+   if(!start)return;
+   const point=e.touches[0];
+   if(e.touches.length!==1||Math.abs(point.clientY-start.clientY)>16&&
+     Math.abs(point.clientY-start.clientY)>=Math.abs(point.clientX-start.clientX))cancelSwipe();
+ };
+ const onTouchEnd=(e:TouchEvent)=>{
+   const origin=start;
+   cancelSwipe();
+   if(!origin||!media.matches||view!=='cards'||zoom==='all')return;
+   const point=e.changedTouches[0];
+   const dx=point.clientX-origin.clientX,dy=point.clientY-origin.clientY;
+   if(Math.abs(dx)>=40&&Math.abs(dx)>1.5*Math.abs(dy))move(deck,dx<0?1:-1);
+ };
+ scroll.addEventListener('touchstart',onTouchStart,{passive:true,capture:true});
+ scroll.addEventListener('touchend',onTouchEnd,{passive:true,capture:true});
+ scroll.addEventListener('touchcancel',cancelSwipe,{passive:true,capture:true});
  const interrupt=()=>{deck.target=undefined;clearTimeout(deck.settleTimer);};scroll.addEventListener('pointerdown',interrupt,{passive:true});scroll.addEventListener('wheel',interrupt,{passive:true});
  scroll.addEventListener('touchmove',onTouchMove,{passive:true,capture:true});scroll.addEventListener('scroll',onScroll,{passive:true});scroll.addEventListener('scrollend',onEnd);scroll.addEventListener('keydown',onKey);
  const resizeObserver=typeof ResizeObserver==='undefined'?undefined:new ResizeObserver(()=>scheduleMeasure(deck,true));const sticky=main?.querySelector('[data-ft-sticky]');if(sticky)resizeObserver?.observe(sticky);
- deck.stop=()=>{scroll.removeEventListener('pointerdown',interrupt);scroll.removeEventListener('wheel',interrupt);clearTimeout(deck.settleTimer);resizeObserver?.disconnect();scroll.removeEventListener('touchmove',onTouchMove,true);scroll.removeEventListener('scroll',onScroll);scroll.removeEventListener('scrollend',onEnd);scroll.removeEventListener('keydown',onKey);controls.remove();footer.remove();for(const head of deck.heads.values())head.remove();};return deck;
+ deck.stop=()=>{
+ scroll.removeEventListener('touchstart',onTouchStart,true);
+ scroll.removeEventListener('touchend',onTouchEnd,true);
+ scroll.removeEventListener('touchcancel',cancelSwipe,true);
+ scroll.removeEventListener('pointerdown',interrupt);scroll.removeEventListener('wheel',interrupt);clearTimeout(deck.settleTimer);resizeObserver?.disconnect();scroll.removeEventListener('touchmove',onTouchMove,true);scroll.removeEventListener('scroll',onScroll);scroll.removeEventListener('scrollend',onEnd);scroll.removeEventListener('keydown',onKey);controls.remove();footer.remove();for(const head of deck.heads.values())head.remove();};return deck;
  }
 
  function scan(){
@@ -85,10 +114,12 @@ export function startDeck():()=>void {
  rooms.forEach((room,roomIndex)=>{const slots=groups.get(room)!;let head=deck!.heads.get(room);if(!head||!head.isConnected||head.parentElement!==root){head=document.createElement('h2');head.className='ft-deck-room';root.append(head);deck!.heads.set(room,head);}deck!.rooms.push({name:room,slots,head});head.style.removeProperty('transform');const label=`${room} · ${slots.length}`;if(head.textContent!==label)head.textContent=label;head.style.setProperty('--ft-room-row',String(roomIndex*2+1));head.style.setProperty('--ft-overview-row',String(overviewRow));
  slots.forEach((slot,column)=>{deck!.columnFor.set(slot,column);deck!.roomFor.set(slot,roomIndex);slot.style.setProperty('--ft-room-row',String(roomIndex*2+2));slot.style.setProperty('--ft-room-column',String(column+1));slot.style.setProperty('--ft-overview-row',String(overviewRow+1+Math.floor(column/3)));slot.style.setProperty('--ft-overview-column',String(column%3+1));let button=slot.querySelector<HTMLButtonElement>(':scope > .ft-deck-open');if(!button){button=document.createElement('button');button.type='button';button.className='ft-deck-open';slot.append(button);}button.setAttribute('aria-label',`Pokaż zajęcia: ${slot.querySelector('h3')?.textContent??''}`);button.onclick=e=>{e.preventDefault();e.stopPropagation();chooseZoom('1',deck,column,slot);};});overviewRow+=1+Math.ceil(slots.length/3);
  });
- deck.index=Math.max(0,Math.min(deck.index,deck.columns-1));if(changed||groupChanged||deck.step<=1)scheduleMeasure(deck,true);
+ deck.index=Math.max(0,Math.min(deck.index,deck.columns-1));
 
  }
  apply(false);
+ // Finish rebuilding rows before a new scroll can be overwritten by a deferred restore.
+ for(const deck of decks.values())if(deck.layoutDirty)measure(deck,true);
  }
  const stop=watchSchedule(scan);const resize=()=>{for(const deck of decks.values())scheduleMeasure(deck,true);};window.addEventListener('resize',resize,{passive:true});media.addEventListener('change',refreshSchedule);
  return ()=>{stop();window.removeEventListener('resize',resize);media.removeEventListener('change',refreshSchedule);for(const deck of decks.values())deck.stop();};
